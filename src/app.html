@@ -8,81 +8,65 @@
     --surface: #FFFFFF;
     --surface-2: #FFEAE3;
     --ink: #4A3239;
-    --muted: #9C7F88;
+    --muted: #7E5F69;
     --line: #F7D9D0;
-    --accent: #FF6F61;
-    --accent-ink: #FFFFFF;
-    --gold: #E39A00;
-    --gold-soft: #FFEDB8;
+    --accent: #E0503F;
+    --accent-dark: #B23A2C;
+    --accent-text: #C4473A;
+    --gold: #F2A93B;
+    --gold-text: #A86F00;
     --mint: #D9F3EA;
-    --mint-ink: #2E8A6E;
-    --danger: #D2354B;
-    --shadow: 0 6px 18px rgba(255, 111, 97, .12);
-    --radius: 24px;
-    --display: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Hiragino Sans", sans-serif;
-    --body: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif;
+    --mint-line: #9FD9C4;
+    --mint-ink: #2A7A61;
+    --mint-btn: #2E8A6E;
+    --shadow: 0 2px 10px rgba(232, 87, 74, .08);
+    --radius: 20px;
+    --font: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif;
+    --nav-h: 64px;
   }
-
   /* iPhone がダークモードでも、いつものピンクの見た目で表示する */
   :root { color-scheme: light; }
   html, body { background: var(--bg); min-height: 100%; }
-  body {
-    color: var(--ink);
-    font-family: var(--body);
-    font-size: 15px;
-    line-height: 1.6;
-    -webkit-tap-highlight-color: transparent;
-  }
-  .wrap {
-    max-width: 480px;
-    margin: 0 auto;
-    padding-inline: 16px;
-    padding-block: 20px calc(96px + env(safe-area-inset-bottom, 0px));
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-  button, input { font: inherit; color: inherit; }
+  body { color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.55; -webkit-tap-highlight-color: transparent; }
+  [hidden] { display: none !important; }
+  button, input, select { font: inherit; color: inherit; }
   button { cursor: pointer; }
   :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
-  .yen { font-variant-numeric: tabular-nums; }
+  .yen, .big { font-variant-numeric: tabular-nums; }
 
-  /* お試しデータの案内 */
-  .demo {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    background: var(--gold-soft); border-radius: 12px; padding: 10px 14px; font-size: 13px;
-  }
-  .demo button {
-    background: none; border: 1px solid currentColor; border-radius: 999px;
-    padding: 4px 12px; font-size: 13px; white-space: nowrap;
-  }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 20px 16px calc(var(--nav-h) + 24px + env(safe-area-inset-bottom, 0px)); }
+  .view { display: flex; flex-direction: column; gap: 12px; }
+  .view[hidden] { display: none; }
+  h1 { margin: 0; font-size: 22px; font-weight: 900; }
+  h2 { margin: 0; font-size: 15px; font-weight: 700; }
+  .card { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+  .lbl { font-size: 12px; color: var(--muted); font-weight: 700; }
+  .note { font-size: 12px; color: var(--muted); }
+  .row-between { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .tag { font-size: 12px; font-weight: 700; background: var(--surface-2); border-radius: 8px; padding: 2px 8px; white-space: nowrap; }
+  .tag.in { background: var(--mint); }
+  .tag.act { background: var(--bg); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { font-size: 12px; font-weight: 700; border-radius: 999px; padding: 3px 10px; background: var(--mint); color: var(--mint-ink); white-space: nowrap; }
+  a.link, button.link { background: none; border: 0; padding: 4px 0; color: var(--accent-text); font-size: 12px; font-weight: 700; text-decoration: none; }
 
-  /* ヒーロー */
-  .hero { display: flex; flex-direction: column; gap: 2px; padding-top: 4px; }
-  .eyebrow { font-size: 13px; color: var(--muted); letter-spacing: 0.04em; }
-  .big {
-    font-family: var(--display); font-weight: 900;
-    font-size: clamp(44px, 14vw, 60px); line-height: 1.1; letter-spacing: -0.01em;
-  }
-  .big small { font-size: 0.5em; font-weight: 700; margin-right: 2px; }
-  .swap {
-    align-self: flex-start;
-    display: inline-flex; align-items: baseline; gap: 6px;
-    background: none; border: 0; padding: 4px 0; text-align: left;
-    font-family: var(--display); font-weight: 700; font-size: 20px;
-  }
-  .swap b { color: var(--gold); font-size: 30px; font-weight: 900; }
-  .swap .hint { font-size: 12px; color: var(--muted); font-family: var(--body); font-weight: 400; }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-  .chip {
-    background: var(--mint); border-radius: 999px; padding: 3px 10px; font-size: 12.5px; color: var(--muted);
-  }
-  .chip b { color: var(--mint-ink); font-weight: 700; }
+  .cta { border: 0; border-radius: 999px; background: var(--accent); color: #FFFFFF; font-weight: 900; box-shadow: 0 5px 0 var(--accent-dark); transition: transform .1s ease; }
+  .cta:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--accent-dark); }
+  .cta.green { background: var(--mint-btn); box-shadow: 0 5px 0 #1F6450; }
+  .pill { border: 2px solid var(--line); background: var(--surface); border-radius: 999px; font-weight: 700; }
+  .pill.green { color: var(--mint-ink); border-color: var(--mint-line); }
+  .tile { border: 0; background: var(--surface-2); border-radius: 18px; font-weight: 700; min-height: 56px; padding: 6px; }
+  .tile.green { background: var(--mint); }
+  .tile.wide { grid-column: 1 / -1; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .inp { width: 100%; box-sizing: border-box; border: 2px solid var(--line); border-radius: 14px; padding: 10px 12px; font-size: 18px; background: var(--bg); min-width: 0; }
+  .inp.sm { font-size: 16px; padding: 8px 10px; border-radius: 12px; }
 
-  /* おにぎりの応援キャラ */
-  .buddy { display: grid; grid-template-columns: 92px 1fr; gap: 10px; align-items: center; }
-  .buddy button { border: 0; background: none; padding: 0; }
-  .mascot { width: 92px; height: auto; display: block; overflow: visible; }
+  /* ホーム */
+  .home { min-height: calc(100svh - var(--nav-h) - 48px - env(safe-area-inset-bottom, 0px) - env(safe-area-inset-top, 0px)); }
+  .buddy { display: grid; grid-template-columns: 64px 1fr; gap: 10px; align-items: center; }
+  .mascot { width: 64px; height: 64px; display: block; overflow: visible; transform-origin: 50% 90%; animation: sway 3.2s ease-in-out infinite; }
   .mascot .arm { fill: none; stroke-linecap: round; }
   .mascot .arm-line { stroke: var(--line); stroke-width: 11; }
   .mascot .arm-fill { stroke: #FFFFFF; stroke-width: 7; }
@@ -90,377 +74,339 @@
   .mascot.cheer .up, .mascot.cheer .joy { display: inline; }
   .mascot.cheer .down, .mascot.cheer .calm { display: none; }
   .mascot.cheer { animation: hop .6s ease 2; }
-  @keyframes hop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-10px) rotate(-4deg); } 70% { transform: translateY(0) rotate(3deg); } }
-  .mascot { animation: sway 3.2s ease-in-out infinite; transform-origin: 50% 90%; }
+  @keyframes hop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-8px) rotate(-4deg); } 70% { transform: translateY(0) rotate(3deg); } }
   @keyframes sway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
-  .bubble {
-    position: relative; background: var(--surface); border: 2px solid var(--line); border-radius: 20px;
-    padding: 10px 14px; font-weight: 700; font-size: 14.5px; line-height: 1.55; box-shadow: var(--shadow);
-  }
-  .bubble::before {
-    content: ""; position: absolute; left: -9px; top: 50%; width: 14px; height: 14px; margin-top: -7px;
-    background: var(--surface); border-left: 2px solid var(--line); border-bottom: 2px solid var(--line);
-    transform: rotate(45deg); border-bottom-left-radius: 4px;
-  }
-  .bubble.pop { animation: pop .25s ease; }
-  .spark { color: var(--gold); }
-
-  /* 記録パネル */
-  .cook {
-    background: var(--surface); border: 2px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
-    padding: 16px; display: flex; flex-direction: column; gap: 12px;
-  }
-  .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; background: var(--surface-2); border-radius: 12px; padding: 4px; }
-  .seg button {
-    border: 0; background: transparent; border-radius: 9px; padding: 8px 0; font-weight: 700; color: var(--muted);
-  }
-  .seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
-  .go {
-    border: 0; border-radius: 999px; background: var(--accent); color: var(--accent-ink);
-    box-shadow: 0 6px 0 color-mix(in srgb, var(--accent) 70%, #000 12%);
-    padding: 18px 12px; display: flex; flex-direction: column; align-items: center; gap: 0;
-    font-family: var(--display); font-weight: 900; font-size: 26px; line-height: 1.2;
-    transition: transform .12s ease;
-  }
-  .go span { font-size: 14px; font-weight: 700; opacity: .9; }
-  .go:active { transform: translateY(4px); box-shadow: 0 2px 0 color-mix(in srgb, var(--accent) 70%, #000 12%); }
-  .tweak-toggle { background: none; border: 0; color: var(--muted); font-size: 13px; padding: 0; align-self: center; text-decoration: underline; text-underline-offset: 3px; }
-  .tweak { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .field { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; color: var(--muted); }
-  .field input {
-    width: 100%; box-sizing: border-box; border: 1px solid var(--line); border-radius: 10px;
-    background: var(--bg); padding: 8px 10px; font-size: 16px; color: var(--ink);
-  }
-
-  /* 食材費 */
-  .shop { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; display: flex; flex-direction: column; gap: 10px; }
-  .shop-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-  .shop-total { font-family: var(--display); font-weight: 700; font-size: 22px; }
-  .shop-add { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
-  .shop-add input {
-    width: 100%; box-sizing: border-box; border: 1px solid var(--line); border-radius: 12px;
-    background: var(--bg); padding: 10px 12px; font-size: 16px; color: var(--ink);
-  }
-  .shop-note { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.7; }
-  .shop-note b { color: var(--ink); }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .month-head {
-    display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
-    border-bottom: 2px solid var(--line); padding-bottom: 6px;
-  }
-  .month-head b { font-family: var(--display); font-size: 18px; }
-  .month-head span { font-size: 12px; color: var(--muted); text-align: right; }
-  .row .minus { font-family: var(--display); font-weight: 700; color: var(--muted); }
-
-  /* いつの記録か */
-  .when { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 6px; }
-  .when button, .when .pick {
-    border: 2px solid var(--line); background: var(--surface); border-radius: 999px; padding: 6px 0;
-    font-size: 13px; font-weight: 700; color: var(--muted); text-align: center; position: relative;
-  }
-  .when [aria-pressed="true"], .when .pick.on { border-color: var(--accent); color: var(--accent); background: var(--surface-2); }
-  .when .pick input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; border: 0; }
-  .past-note { margin: 0; font-size: 12.5px; color: var(--accent); font-weight: 700; text-align: center; }
-
-  /* 数字の列 */
-  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .stat { background: var(--surface); border-radius: 18px; box-shadow: var(--shadow); padding: 10px 12px; display: flex; flex-direction: column; }
-  .stat .k { font-size: 11.5px; color: var(--muted); }
-  .stat .v { font-family: var(--display); font-weight: 700; font-size: 20px; line-height: 1.3; }
-  .stat .v small { font-size: 12px; font-weight: 500; margin-left: 1px; }
-
-  /* 豚の貯金箱 */
-  .jar-card {
-    background: var(--surface); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow);
-    display: grid; grid-template-columns: 116px 1fr; gap: 14px; align-items: center;
-  }
-  .jar-card svg { width: 116px; height: auto; display: block; overflow: visible; }
-  .jar-info { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-  .jar-info h2 { margin: 0; font-family: var(--display); font-size: 18px; font-weight: 700; text-wrap: balance; overflow-wrap: anywhere; }
-  .jar-info .pct { font-family: var(--display); font-weight: 900; font-size: 32px; color: var(--gold); line-height: 1.1; }
-  .jar-info .sub { font-size: 13px; color: var(--muted); }
-  #jarFill { transition: y .6s ease, height .6s ease; }
-
-  /* ほかの目標 */
-  .goals { display: flex; flex-direction: column; gap: 8px; }
-  .goals h3 { margin: 0; font-size: 13px; color: var(--muted); font-weight: 700; }
-  .goal-row {
-    border: 0; background: var(--surface); border-radius: 18px; padding: 10px 14px; box-shadow: var(--shadow);
-    display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; text-align: left; align-items: baseline;
-  }
-  .goal-row b { font-weight: 700; overflow-wrap: anywhere; }
-  .goal-row .pc { font-family: var(--display); font-weight: 900; color: var(--gold); }
-  .goal-row .bar { grid-column: 1 / -1; height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
-  .goal-row .bar i { display: block; height: 100%; border-radius: 999px; background: var(--gold); }
-  .goal-row small { grid-column: 1 / -1; color: var(--muted); font-size: 12px; }
-  .bought {
-    align-self: flex-start; margin-top: 4px; border: 0; border-radius: 999px; background: var(--gold); color: #FFFFFF;
-    font-weight: 900; padding: 6px 16px; box-shadow: 0 4px 0 #C58400;
-  }
-  .goal-edit { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; align-items: center; background: var(--bg); border-radius: 14px; padding: 8px 8px 8px 14px; }
-  .goal-edit b { overflow-wrap: anywhere; }
-  .goal-edit span { color: var(--muted); font-size: 13px; white-space: nowrap; }
-  .goal-add { display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; align-items: end; }
-  .goal-add .btn { grid-column: 1 / -1; }
-  .done-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); }
+  @media (prefers-reduced-motion: reduce) { .mascot, .mascot.cheer { animation: none; } }
+  .bubble { margin: 0; background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 10px 14px; font-size: 14px; font-weight: 700; line-height: 1.5; }
+  .week { border: 0; text-align: left; padding: 16px 18px 14px; }
+  .big { font-size: 48px; font-weight: 900; line-height: 1.05; }
+  .bar { height: 12px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+  .bar > div { height: 100%; border-radius: 999px; background: var(--gold); }
+  .bar.sm { height: 8px; }
+  .trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); text-align: center; padding: 12px 6px; gap: 0; }
+  .trio > div { display: flex; flex-direction: column; gap: 2px; }
+  .trio > div + div { border-left: 1px solid var(--line); }
+  .trio b { font-size: 17px; }
+  .notice { border: 2px solid var(--surface-2); }
+  .notice.green { border-color: var(--mint); }
+  .notice-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .notice-btns .cta { flex: 1; padding: 10px; font-size: 15px; min-height: 44px; }
+  .notice-btns .pill { padding: 8px 14px; font-size: 14px; min-height: 44px; }
+  .list-row { display: grid; grid-template-columns: 44px 1fr auto; gap: 8px; align-items: center; font-size: 14px; }
+  .spacer { flex: 1; min-height: 4px; }
+  .acts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .acts button { padding: 8px 4px; min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; font-size: 14px; }
+  .acts span { font-size: 12px; color: var(--mint-btn); }
+  /* 支出・収入ボタンは、画面が長くなってもいつも下に見えるようにする */
+  .main-btns { display: grid; grid-template-columns: 3fr 2fr; gap: 10px; position: sticky; bottom: calc(var(--nav-h) + 8px + env(safe-area-inset-bottom, 0px)); z-index: 5; padding: 8px 0 6px; background: linear-gradient(rgba(255, 245, 241, 0), var(--bg) 30%); }
+  .main-btns button { min-height: 64px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .main-btns .cta { font-size: 22px; }
+  .main-btns .pill { font-size: 20px; }
+  .main-btns i { font-style: normal; font-size: 26px; line-height: 1; }
 
   /* 履歴 */
-  .day { display: flex; flex-direction: column; gap: 6px; }
-  .day h3 { margin: 0; font-size: 13px; color: var(--muted); font-weight: 500; display: flex; justify-content: space-between; }
-  .day h3 b { color: var(--accent); font-weight: 700; }
-  .row {
-    background: var(--surface); border-radius: 12px; padding: 10px 12px;
-    display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center;
-  }
-  .tag { font-weight: 700; font-size: 13px; background: var(--surface-2); border-radius: 8px; padding: 2px 8px; }
-  .row .calc { font-size: 12.5px; color: var(--muted); }
-  .row .plus { font-family: var(--display); font-weight: 700; color: var(--accent); }
-  .del { border: 0; background: none; color: var(--muted); font-size: 12px; padding: 4px 6px; border-radius: 8px; }
-  .del.armed { color: var(--danger); background: var(--surface-2); font-weight: 700; }
-  .empty { color: var(--muted); text-align: center; padding: 32px 0; }
+  .month-nav { display: flex; justify-content: space-between; align-items: center; }
+  .month-nav button { border: 0; background: none; font-size: 24px; color: var(--muted); width: 44px; height: 44px; }
+  .month-nav button:disabled { opacity: .3; }
+  .cal-head, .cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)) 50px; }
+  .cal-head { text-align: center; font-size: 11px; font-weight: 700; color: var(--muted); }
+  .cal { row-gap: 2px; }
+  .day { border: 2px solid transparent; background: none; border-radius: 12px; min-height: 52px; padding: 3px 0; display: flex; flex-direction: column; align-items: center; gap: 1px; min-width: 0; }
+  .day b { font-size: 13px; font-weight: 500; }
+  .day small { font-size: 10px; line-height: 1.2; white-space: nowrap; }
+  .day .inc { color: var(--mint-ink); font-weight: 700; }
+  .day.today { border-color: #F7B9AE; }
+  .day.today b { font-weight: 900; }
+  .day.sel { border-color: var(--accent); background: var(--surface-2); }
+  .day.future { opacity: .4; }
+  .day.out { visibility: hidden; }
+  .wk { display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 11px; border-radius: 10px; margin: 2px 0 2px 4px; }
+  .wk small { font-size: 10px; color: var(--muted); }
+  .wk.ok { background: var(--mint); }
+  .wk.over { background: var(--surface-2); color: var(--accent-text); }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 12px; justify-content: center; font-size: 11px; color: var(--muted); }
+  .rec { display: grid; grid-template-columns: 1fr auto 32px; gap: 8px; align-items: center; font-size: 14px; }
+  .x { border: 0; background: none; color: var(--muted); font-size: 18px; width: 32px; height: 32px; border-radius: 999px; }
+  .catbar { display: grid; grid-template-columns: 96px 1fr 68px; gap: 8px; align-items: center; font-size: 13px; }
+
+  /* 貯金 */
+  .pigcard { display: grid; grid-template-columns: 120px 1fr; gap: 12px; align-items: center; }
+  .pig { width: 120px; height: auto; }
+  .goal { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center; background: var(--bg); border-radius: 14px; padding: 10px 12px; }
+  .goal .bar { grid-column: 1 / -1; }
+  .goal-btns { grid-column: 1 / -1; display: flex; gap: 8px; justify-content: flex-end; }
+  .goal-btns button { min-height: 36px; padding: 4px 12px; font-size: 13px; }
+  .mrow { display: grid; grid-template-columns: 44px 1fr 104px; gap: 8px; align-items: center; font-size: 13px; }
+  .rank { display: grid; grid-template-columns: 24px 1fr auto; gap: 8px; font-size: 14px; }
+  .good { background: var(--mint); box-shadow: none; }
+  .retro { background: var(--surface-2); box-shadow: none; }
 
   /* 設定 */
-  .section { background: var(--surface); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 12px; }
-  .section h2 { margin: 0; font-size: 15px; }
-  .section p { margin: 0; font-size: 13px; color: var(--muted); }
-  .meal-row { display: grid; grid-template-columns: 2.2em 1fr 1fr; gap: 10px; align-items: end; }
-  .meal-row .tag { text-align: center; padding: 8px 0; }
-  .btn { border: 0; background: var(--surface-2); color: var(--accent); border-radius: 999px; padding: 10px 14px; font-weight: 700; }
-  .btn.danger { color: var(--danger); }
-  .btn.danger.armed { background: var(--danger); color: var(--surface); border-color: var(--danger); }
-  .things { display: flex; flex-direction: column; gap: 6px; }
-  .thing { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; align-items: center; background: var(--bg); border-radius: 14px; padding: 8px 8px 8px 14px; }
-  .thing b { font-weight: 700; overflow-wrap: anywhere; }
-  .thing span { color: var(--muted); font-size: 13px; white-space: nowrap; }
-  .thing-add { display: grid; grid-template-columns: 1.6fr 1fr 0.8fr; gap: 8px; align-items: end; }
-  .thing-add .btn { grid-column: 1 / -1; }
-  .field input::placeholder { color: var(--muted); opacity: .6; }
-  .save-note { font-size: 12px; color: var(--muted); }
+  .menu { border: 0; background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; text-align: left; padding: 14px 16px; min-height: 64px; }
+  .menu b { font-size: 16px; }
+  .menu i { font-style: normal; color: var(--accent-text); font-size: 20px; }
+  .back { align-self: flex-start; border: 0; background: none; color: var(--accent-text); font-weight: 700; padding: 8px 0; }
+  .erow { display: grid; gap: 6px; align-items: center; background: var(--bg); border-radius: 14px; padding: 8px; }
+  .erow label { font-size: 11px; color: var(--muted); font-weight: 700; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .add { border: 0; background: var(--surface-2); color: var(--accent-text); border-radius: 999px; font-weight: 700; padding: 10px; min-height: 44px; }
+  .chipbtn { display: inline-flex; align-items: center; gap: 2px; border: 2px solid var(--line); background: var(--surface); border-radius: 999px; font-size: 13px; font-weight: 700; padding: 2px 2px 2px 12px; }
+  .chipbtn .x { width: 28px; height: 28px; font-size: 15px; }
+  .danger { border: 0; background: none; color: var(--accent-text); text-decoration: underline; padding: 8px 0; font-size: 13px; }
 
-  /* タブバー */
-  nav {
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
-    background: var(--surface); border-top: 1px solid var(--line);
-    padding: 6px 16px calc(6px + env(safe-area-inset-bottom, 0px));
-  }
-  nav .tabs { max-width: 480px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); }
-  nav button { border: 0; background: none; padding: 8px 0; font-size: 13px; color: var(--muted); font-weight: 700; }
-  nav button[aria-current="page"] { color: var(--accent); background: var(--surface-2); border-radius: 999px; }
+  /* 下のメニュー */
+  nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; background: var(--surface); border-top: 1px solid var(--line); padding: 6px 12px calc(8px + env(safe-area-inset-bottom, 0px)); }
+  nav .tabs { max-width: 480px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  nav button { border: 0; background: none; border-radius: 14px; padding: 6px 0; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; font-weight: 700; color: var(--muted); }
+  nav svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  nav button[aria-current="page"] { color: var(--accent-text); background: var(--surface-2); }
 
-  /* トースト */
-  .toast {
-    position: fixed; left: 16px; right: 16px; z-index: 20;
-    bottom: calc(76px + env(safe-area-inset-bottom, 0px));
-    max-width: 448px; margin: 0 auto;
-    background: var(--ink); color: var(--bg); border-radius: 14px; padding: 12px 16px;
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    font-weight: 700;
-  }
-  .toast button { background: var(--accent); border: 0; color: var(--accent-ink); font-weight: 700; padding: 4px 12px; border-radius: 999px; white-space: nowrap; }
-  @keyframes pop { from { transform: translateY(8px); opacity: .4; } to { transform: none; opacity: 1; } }
-  .toast:not([hidden]) { animation: pop .2s ease; }
-  @keyframes bump { 50% { transform: scale(1.06); } }
-  .bump { animation: bump .35s ease; }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; transition: none !important; }
-  }
+  /* 記録シート */
+  .sheet { position: fixed; inset: 0; z-index: 30; display: flex; flex-direction: column; justify-content: flex-end; }
+  .sheet[hidden] { display: none; }
+  .sheet-bg { position: absolute; inset: 0; background: rgba(74, 50, 57, .35); border: 0; }
+  .sheet-box { position: relative; max-width: 480px; width: 100%; margin: 0 auto; box-sizing: border-box; background: var(--surface); border-radius: 28px 28px 0 0; padding: 20px 16px calc(24px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; gap: 12px; max-height: 88svh; overflow-y: auto; animation: up .2s ease; }
+  @keyframes up { from { transform: translateY(30px); opacity: .5; } }
+  .sheet-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .sheet-head b { font-size: 18px; }
+  .sheet-head button { padding: 6px 14px; font-size: 13px; min-height: 36px; }
+  .days { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .days button { min-height: 36px; padding: 4px 14px; font-size: 13px; }
+  .days button[aria-pressed="true"] { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+  .days input { border: 2px solid var(--line); border-radius: 999px; padding: 4px 10px; font-size: 14px; background: var(--bg); }
+  .exact { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+  .exact .cta { padding: 0 20px; font-size: 16px; }
+  .result { display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; font-size: 15px; }
+
+  .toast { position: fixed; left: 16px; right: 16px; z-index: 40; bottom: calc(var(--nav-h) + 16px + env(safe-area-inset-bottom, 0px)); max-width: 448px; margin: 0 auto; background: var(--ink); color: var(--bg); border-radius: 14px; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-weight: 700; font-size: 14px; }
+  .toast[hidden] { display: none; }
+  .toast button { background: var(--accent); border: 0; color: #FFFFFF; font-weight: 700; padding: 6px 12px; border-radius: 999px; white-space: nowrap; }
 </style>
 
 <main class="wrap">
   <!-- ホーム -->
-  <section id="view-home" style="display:contents">
-    <div class="demo" id="demoBar" hidden>
-      <span>お試しデータを表示しています</span>
-      <button type="button" id="demoClear">消して始める</button>
-    </div>
-
+  <section class="view home" id="v-home">
     <div class="buddy">
-      <button type="button" id="buddyBtn" aria-label="おにぎりに話しかける">
-        <svg class="mascot" id="mascot" viewBox="0 0 120 120" aria-hidden="true">
-          <g class="down">
-            <path class="arm arm-line" d="M30 78 q-10 4 -12 14"/><path class="arm arm-fill" d="M30 78 q-10 4 -12 14"/>
-            <path class="arm arm-line" d="M90 78 q10 4 12 14"/><path class="arm arm-fill" d="M90 78 q10 4 12 14"/>
-          </g>
-          <g class="up">
-            <path class="arm arm-line" d="M34 66 q-12 -6 -16 -22"/><path class="arm arm-fill" d="M34 66 q-12 -6 -16 -22"/>
-            <path class="arm arm-line" d="M86 66 q12 -6 16 -22"/><path class="arm arm-fill" d="M86 66 q12 -6 16 -22"/>
-            <path d="M12 36 l2 -6 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 z" style="fill:var(--gold)"/>
-            <path d="M104 30 l1.5 -4.5 l1.5 4.5 l4.5 1.5 l-4.5 1.5 l-1.5 4.5 l-1.5 -4.5 l-4.5 -1.5 z" style="fill:var(--accent)"/>
-          </g>
-          <path d="M60 12 c9 0 15 6 20 14 l26 45 c8 14 0 30 -17 30 h-58 c-17 0 -25 -16 -17 -30 l26 -45 c5 -8 11 -14 20 -14 z" fill="#FFFFFF" style="stroke:var(--line)" stroke-width="3"/>
-          <rect x="39" y="72" width="42" height="29" rx="4" fill="#3B3A45"/>
-          <circle cx="60" cy="86.5" r="9.5" fill="#FFC93C"/>
-          <text x="60" y="91" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="12" fill="#3B3A45">¥</text>
-          <g class="calm" fill="#3B3A45"><circle cx="48" cy="54" r="3.4"/><circle cx="72" cy="54" r="3.4"/></g>
-          <g class="joy" fill="none" stroke="#3B3A45" stroke-width="3" stroke-linecap="round"><path d="M44 55 q4 -6 8 0"/><path d="M68 55 q4 -6 8 0"/></g>
-          <path class="calm" d="M55 61 q5 5 10 0" fill="none" stroke="#3B3A45" stroke-width="2.6" stroke-linecap="round"/>
-          <path class="joy" d="M54 60 h12 q0 8 -6 8 q-6 0 -6 -8 z" fill="#FF6F61"/>
-          <ellipse cx="42" cy="61" rx="5" ry="3.2" fill="#FFB3A7"/><ellipse cx="78" cy="61" rx="5" ry="3.2" fill="#FFB3A7"/>
-        </svg>
-      </button>
-      <p class="bubble" id="bubble" role="status">今日もなにか作ってみよ〜？</p>
-    </div>
-
-    <div class="hero">
-      <span class="eyebrow" id="monthLabel">今月 自炊で浮いたお金</span>
-      <div class="big yen" id="monthTotal"><small>¥</small>0</div>
-      <button type="button" class="swap" id="swap" aria-label="ほかのものに換算する">
-        <span id="swapName">ラーメン</span><b class="yen" id="swapCount">0</b><span id="swapUnit">杯分</span>
-        <span class="hint">タップで切り替え</span>
-      </button>
-      <div class="chips" id="chips"></div>
-    </div>
-
-    <div class="cook">
-      <div class="when" role="group" aria-label="いつのごはん？">
-        <button type="button" data-day="0" aria-pressed="true">今日</button>
-        <button type="button" data-day="1" aria-pressed="false">きのう</button>
-        <label class="pick" id="pickLabel"><span id="pickText">日付をえらぶ</span><input id="dayPick" type="date"></label>
-      </div>
-      <div class="seg" role="group" aria-label="どのごはん？">
-        <button type="button" data-meal="b" aria-pressed="false">朝</button>
-        <button type="button" data-meal="l" aria-pressed="false">昼</button>
-        <button type="button" data-meal="d" aria-pressed="false">夜</button>
-      </div>
-      <p class="past-note" id="pastNote" hidden></p>
-      <button type="button" class="go" id="go">作った！<span id="goSub">+¥600 浮く</span></button>
-      <button type="button" class="tweak-toggle" id="tweakToggle" aria-expanded="false">金額を変える</button>
-      <div class="tweak" id="tweak" hidden>
-        <label class="field">外食なら<input id="tOut" type="number" inputmode="numeric" min="0" step="10"></label>
-        <label class="field">材料費<input id="tCook" type="number" inputmode="numeric" min="0" step="10"></label>
-      </div>
-    </div>
-
-    <div class="shop">
-      <div class="shop-head"><span class="eyebrow" id="shopLabel">今月の食材費</span><span class="shop-total yen" id="shopTotal">¥0</span></div>
-      <form class="shop-add" id="shopForm">
-        <label class="sr" for="shopAmt">買った金額</label>
-        <input id="shopAmt" type="number" inputmode="numeric" min="1" step="1" placeholder="食材を買った金額（例：1280）">
-        <button class="btn" type="submit">追加</button>
-      </form>
-      <p class="shop-note" id="shopNote"></p>
-    </div>
-
-    <div class="stats">
-      <div class="stat"><span class="k">これまでの合計</span><span class="v yen" id="allTotal">¥0</span></div>
-      <div class="stat"><span class="k">連続自炊</span><span class="v yen"><span id="streak">0</span><small>日</small></span></div>
-      <div class="stat"><span class="k">今月の自炊</span><span class="v yen"><span id="monthCount">0</span><small>回</small></span></div>
-    </div>
-
-    <div class="jar-card">
-      <svg viewBox="0 0 140 124" role="img" aria-labelledby="jarTitle" class="pig">
-        <title id="jarTitle">目標までの豚の貯金箱</title>
-        <defs><clipPath id="jarClip"><path d="M22 66 c0 -26 22 -44 50 -44 c26 0 44 14 48 34 c0 26 -20 46 -48 46 c-30 0 -50 -12 -50 -36 z"/></clipPath></defs>
-        <path d="M24 70 c-10 -2 -14 -10 -8 -14 c5 -3 9 3 5 6" fill="none" stroke="#E98A9C" stroke-width="3" stroke-linecap="round"/>
-        <rect x="38" y="92" width="14" height="22" rx="7" fill="#FFB8C6" stroke="#E98A9C" stroke-width="3"/>
-        <rect x="88" y="92" width="14" height="22" rx="7" fill="#FFB8C6" stroke="#E98A9C" stroke-width="3"/>
-        <path d="M46 30 l-4 -18 l18 10 z" fill="#FFB8C6" stroke="#E98A9C" stroke-width="3" stroke-linejoin="round"/>
-        <path d="M22 66 c0 -26 22 -44 50 -44 c26 0 44 14 48 34 c0 26 -20 46 -48 46 c-30 0 -50 -12 -50 -36 z" fill="#FFD3DC"/>
-        <g clip-path="url(#jarClip)">
-          <rect id="jarFill" x="0" y="102" width="140" height="0" style="fill:var(--gold)"/>
-          <g id="coins" style="fill:var(--gold-soft)" opacity=".8"></g>
+      <svg class="mascot" id="mascot" viewBox="0 0 120 120" aria-hidden="true">
+        <g class="down">
+          <path class="arm arm-line" d="M30 78 q-10 4 -12 14"/><path class="arm arm-fill" d="M30 78 q-10 4 -12 14"/>
+          <path class="arm arm-line" d="M90 78 q10 4 12 14"/><path class="arm arm-fill" d="M90 78 q10 4 12 14"/>
         </g>
-        <path d="M22 66 c0 -26 22 -44 50 -44 c26 0 44 14 48 34 c0 26 -20 46 -48 46 c-30 0 -50 -12 -50 -36 z" fill="none" stroke="#E98A9C" stroke-width="3" stroke-linejoin="round"/>
-        <path d="M84 26 l6 -16 l10 18 z" fill="#FFB8C6" stroke="#E98A9C" stroke-width="3" stroke-linejoin="round"/>
-        <rect x="58" y="27" width="26" height="6" rx="3" fill="#6B4750"/>
-        <ellipse cx="121" cy="66" rx="11" ry="14" fill="#FFB8C6" stroke="#E98A9C" stroke-width="3"/>
-        <ellipse cx="118" cy="61" rx="2.2" ry="3.2" fill="#C9687D"/><ellipse cx="124" cy="71" rx="2.2" ry="3.2" fill="#C9687D"/>
-        <circle cx="100" cy="52" r="3.6" fill="#4A3239"/>
-        <ellipse cx="100" cy="66" rx="6" ry="3.6" fill="#FF9EB0" opacity=".8"/>
+        <g class="up">
+          <path class="arm arm-line" d="M34 66 q-12 -6 -16 -22"/><path class="arm arm-fill" d="M34 66 q-12 -6 -16 -22"/>
+          <path class="arm arm-line" d="M86 66 q12 -6 16 -22"/><path class="arm arm-fill" d="M86 66 q12 -6 16 -22"/>
+          <path d="M12 36 l2 -6 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 z" fill="#F2A93B"/>
+          <path d="M104 30 l1.5 -4.5 l1.5 4.5 l4.5 1.5 l-4.5 1.5 l-1.5 4.5 l-1.5 -4.5 l-4.5 -1.5 z" fill="#E0503F"/>
+        </g>
+        <path d="M60 12 c9 0 15 6 20 14 l26 45 c8 14 0 30 -17 30 h-58 c-17 0 -25 -16 -17 -30 l26 -45 c5 -8 11 -14 20 -14 z" fill="#FFFFFF" stroke="#F7D9D0" stroke-width="3"/>
+        <rect x="39" y="72" width="42" height="29" rx="4" fill="#3B3A45"/>
+        <circle cx="60" cy="86.5" r="9.5" fill="#FFC93C"/>
+        <text x="60" y="91" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="12" fill="#3B3A45">¥</text>
+        <g class="calm" fill="#3B3A45"><circle cx="48" cy="54" r="3.4"/><circle cx="72" cy="54" r="3.4"/></g>
+        <g class="joy" fill="none" stroke="#3B3A45" stroke-width="3" stroke-linecap="round"><path d="M44 55 q4 -6 8 0"/><path d="M68 55 q4 -6 8 0"/></g>
+        <path class="calm" d="M55 61 q5 5 10 0" fill="none" stroke="#3B3A45" stroke-width="2.6" stroke-linecap="round"/>
+        <path class="joy" d="M54 60 h12 q0 8 -6 8 q-6 0 -6 -8 z" fill="#E0503F"/>
+        <ellipse cx="42" cy="61" rx="5" ry="3.2" fill="#FFB3A7"/><ellipse cx="78" cy="61" rx="5" ry="3.2" fill="#FFB3A7"/>
       </svg>
-      <div class="jar-info">
-        <span class="eyebrow" id="goalEyebrow">目標</span>
-        <h2 id="goalName">旅行の資金</h2>
-        <span class="pct yen" id="goalPct">0%</span>
-        <span class="sub yen" id="goalSub">¥0 / ¥30,000</span>
-        <button type="button" class="bought" id="boughtBtn" hidden>買った！</button>
+      <p class="bubble" id="bubble" aria-live="polite"></p>
+    </div>
+
+    <div class="card notice" id="setupCard" hidden>
+      <b style="font-size: 14px;">はじめに、仕送り・バイトの給料日・固定費を自分の額にしてね</b>
+      <div class="notice-btns"><button class="cta" type="button" data-do="setupGo">設定する</button></div>
+    </div>
+
+    <button class="card week" type="button" data-do="openPlan" aria-label="今週の予定を変える">
+      <span class="lbl">今週あと使える</span>
+      <span class="big" id="weekLeft"></span>
+      <span class="bar" style="display: block;"><span id="weekBar" style="display: block; height: 100%; border-radius: 999px;"></span></span>
+      <span class="row-between note" style="width: 100%; font-size: 13px;"><span id="weekPlan"></span><span id="weekSpent"></span></span>
+    </button>
+
+    <div class="card trio">
+      <div><span class="lbl">今月あと</span><b class="yen" id="monthLeft"></b></div>
+      <div><span class="lbl">残せそう</span><b class="yen" id="willLeft" style="color: var(--gold-text);"></b></div>
+      <div><span class="lbl">今月の収入</span><b class="yen" id="monthInc" style="color: var(--mint-ink);"></b></div>
+    </div>
+
+    <div class="card notice" id="planCard" hidden>
+      <b style="font-size: 14px;" id="planText"></b>
+      <div class="notice-btns">
+        <button class="cta" type="button" data-do="planOk">これでOK</button>
+        <button class="pill" type="button" data-do="planLow" id="planLowBtn"></button>
+        <button class="pill" type="button" data-do="openPlan">自分で</button>
       </div>
     </div>
-    <div class="goals" id="goalList"></div>
+    <div class="card notice green" id="payCard" hidden>
+      <b style="font-size: 14px;" id="payText"></b>
+      <div class="notice-btns">
+        <button class="cta green" type="button" data-do="paySame" id="paySameBtn"></button>
+        <button class="pill" type="button" data-do="payOther">金額を入れる</button>
+        <button class="pill" type="button" data-do="paySkip">今月はなし</button>
+      </div>
+    </div>
+    <button class="card notice" type="button" id="checkCard" data-do="openCheck" style="text-align: left;" hidden>
+      <b style="font-size: 14px;">残高チェックしよ〜</b>
+      <span class="note">PayPay・口座・クレカの3つを入れるだけ</span>
+    </button>
+
+    <div class="card">
+      <div class="row-between"><span class="lbl">さいきんの記録</span><button class="link" type="button" data-do="tab" data-arg="hist">カレンダーで見る ›</button></div>
+      <div id="recent" style="display: flex; flex-direction: column; gap: 6px;"></div>
+    </div>
+
+    <div class="spacer"></div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <span class="lbl" id="ganbariLbl"></span>
+      <div class="acts" id="acts"></div>
+    </div>
+    <div class="main-btns">
+      <button class="cta" type="button" data-do="openOut"><i aria-hidden="true">−</i>支出</button>
+      <button class="pill green" type="button" data-do="openIn"><i aria-hidden="true">＋</i>収入</button>
+    </div>
   </section>
 
   <!-- 履歴 -->
-  <section id="view-log" hidden style="display:flex;flex-direction:column;gap:16px">
-    <div class="hero">
-      <span class="eyebrow">履歴</span>
-      <div class="big yen" style="font-size:36px" id="logTotal"><small>¥</small>0</div>
-      <span class="sub" style="color:var(--muted);font-size:13px">これまでに浮いたお金</span>
+  <section class="view" id="v-hist" hidden>
+    <div class="month-nav">
+      <button type="button" data-do="histPrev" aria-label="前の月">‹</button>
+      <h1 id="histTitle"></h1>
+      <button type="button" data-do="histNext" id="histNextBtn" aria-label="次の月">›</button>
     </div>
-    <div id="logList" style="display:flex;flex-direction:column;gap:16px"></div>
+    <div class="card">
+      <div class="grid2">
+        <div><div class="lbl">収入</div><div class="yen" style="font-size: 22px; font-weight: 900; color: var(--mint-ink);" id="histInc"></div></div>
+        <div><div class="lbl">支出（固定費こみ）</div><div class="yen" style="font-size: 22px; font-weight: 900;" id="histOut"></div></div>
+      </div>
+      <div class="chips" id="histIncChips"></div>
+    </div>
+    <div class="card" style="padding: 10px 8px 8px;">
+      <div class="cal-head"><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span>土</span><span>日</span><span>週</span></div>
+      <div class="cal" id="cal"></div>
+      <div class="legend"><span>黒＝支出</span><span style="color: var(--mint-ink);">緑＝収入</span><span>●＝がんばり</span><span>週：◎予定内</span></div>
+    </div>
+    <div class="card">
+      <div class="row-between"><b id="selTitle"></b><span class="note" id="selSum"></span></div>
+      <div id="selList" style="display: flex; flex-direction: column; gap: 6px;"></div>
+    </div>
+    <div class="card" id="catCard">
+      <span class="lbl">カテゴリ別の支出</span>
+      <div id="cats" style="display: flex; flex-direction: column; gap: 6px;"></div>
+    </div>
+    <button class="pill" type="button" data-do="openCheck" style="min-height: 48px;">残高チェックをする</button>
+  </section>
+
+  <!-- 貯金 -->
+  <section class="view" id="v-save" hidden>
+    <h1>貯金</h1>
+    <div class="card">
+      <div class="pigcard">
+        <svg class="pig" viewBox="0 0 140 124" role="img" id="pigSvg">
+          <defs><clipPath id="pigc"><path d="M22 66 c0 -26 22 -44 50 -44 c26 0 44 14 48 34 c0 26 -20 46 -48 46 c-30 0 -50 -12 -50 -36 z"/></clipPath></defs>
+          <rect x="38" y="92" width="14" height="22" rx="7" fill="#FFB8C6" stroke="#E98A9C" stroke-width="3"/>
+          <rect x="88" y="92" width="14" height="22" rx="7" fill="#FFB8C6" stroke="#E98A9C" stroke-width="3"/>
+          <path d="M46 30 l-4 -18 l18 10 z" fill="#FFB8C6" stroke="#E98A9C" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M22 66 c0 -26 22 -44 50 -44 c26 0 44 14 48 34 c0 26 -20 46 -48 46 c-30 0 -50 -12 -50 -36 z" fill="#FFD3DC"/>
+          <rect x="0" id="pigFill" width="140" fill="#F2A93B" clip-path="url(#pigc)"/>
+          <path d="M22 66 c0 -26 22 -44 50 -44 c26 0 44 14 48 34 c0 26 -20 46 -48 46 c-30 0 -50 -12 -50 -36 z" fill="none" stroke="#E98A9C" stroke-width="3"/>
+          <path d="M84 26 l6 -16 l10 18 z" fill="#FFB8C6" stroke="#E98A9C" stroke-width="3" stroke-linejoin="round"/>
+          <rect x="58" y="27" width="26" height="6" rx="3" fill="#6B4750"/>
+          <ellipse cx="121" cy="66" rx="11" ry="14" fill="#FFB8C6" stroke="#E98A9C" stroke-width="3"/>
+          <circle cx="100" cy="52" r="3.6" fill="#4A3239"/>
+        </svg>
+        <div style="display: flex; flex-direction: column; gap: 2px;">
+          <span class="lbl">実際に残ったお金で貯まる</span>
+          <b style="font-size: 18px;" id="pigName"></b>
+          <span style="font-size: 32px; font-weight: 900; color: var(--gold-text); line-height: 1.1;" id="pigPct"></span>
+          <span class="note" style="font-size: 13px;" id="pigAmt"></span>
+        </div>
+      </div>
+      <div id="goals" style="display: flex; flex-direction: column; gap: 8px;"></div>
+      <details>
+        <summary class="link" style="cursor: pointer; font-size: 13px; font-weight: 700; color: var(--accent-text); padding: 6px 0;">目標を追加</summary>
+        <div class="erow" style="grid-template-columns: 1fr 110px auto; margin-top: 6px;">
+          <label>名前<input class="inp sm" id="goalName" placeholder="韓国旅行"></label>
+          <label>金額<input class="inp sm" id="goalAmt" type="number" inputmode="numeric" placeholder="50000"></label>
+          <button class="cta" type="button" data-do="addGoal" style="align-self: end; min-height: 40px; padding: 0 14px; font-size: 14px;">追加</button>
+        </div>
+      </details>
+    </div>
+
+    <div class="card">
+      <span class="lbl">月ごとの残ったお金</span>
+      <div id="months" style="display: flex; flex-direction: column; gap: 8px;"></div>
+      <span class="note">オーバーした月も、豚の貯金箱は減らないよ</span>
+    </div>
+
+    <div class="card">
+      <span class="lbl" id="gTitle"></span>
+      <div style="font-size: 34px; font-weight: 900; line-height: 1.1;" class="yen" id="gTotal"></div>
+      <div id="ranks" style="display: flex; flex-direction: column; gap: 4px;"></div>
+      <div class="chips" id="gChips"></div>
+    </div>
+
+    <div class="card good" id="goodCard" hidden>
+      <span class="lbl" style="color: var(--mint-ink);">先月より減ったもの</span>
+      <span style="font-size: 15px; font-weight: 700;" id="goodText"></span>
+      <span class="note" style="font-size: 13px;" id="goodSub"></span>
+    </div>
+
+    <div class="card retro" id="retroCard" hidden>
+      <span class="lbl" id="retroTitle"></span>
+      <span style="font-size: 15px; line-height: 1.6;" id="retroText"></span>
+      <span class="note" style="font-size: 13px;" id="retroSub"></span>
+    </div>
   </section>
 
   <!-- 設定 -->
-  <section id="view-settings" hidden style="display:flex;flex-direction:column;gap:16px">
-    <div class="hero"><span class="eyebrow">設定</span></div>
-    <form class="section" id="mealForm">
-      <h2>ふだんの金額</h2>
-      <p>「作った！」を押したときは、この金額で計算します。</p>
-      <div class="meal-row"><span class="tag">朝</span>
-        <label class="field">外食なら<input id="s-b-out" type="number" inputmode="numeric" min="0" step="10"></label>
-        <label class="field">材料費<input id="s-b-cook" type="number" inputmode="numeric" min="0" step="10"></label></div>
-      <div class="meal-row"><span class="tag">昼</span>
-        <label class="field">外食なら<input id="s-l-out" type="number" inputmode="numeric" min="0" step="10"></label>
-        <label class="field">材料費<input id="s-l-cook" type="number" inputmode="numeric" min="0" step="10"></label></div>
-      <div class="meal-row"><span class="tag">夜</span>
-        <label class="field">外食なら<input id="s-d-out" type="number" inputmode="numeric" min="0" step="10"></label>
-        <label class="field">材料費<input id="s-d-cook" type="number" inputmode="numeric" min="0" step="10"></label></div>
-      <button class="btn" type="submit">保存</button>
-      <div id="calibBox" hidden style="display:flex;flex-direction:column;gap:8px">
-        <p id="calibText"></p>
-        <button class="btn" type="button" id="calibBtn">材料費をこの単価に合わせる</button>
+  <section class="view" id="v-set" hidden>
+    <div id="setTop" class="view">
+      <h1>設定</h1>
+      <div class="card" style="gap: 4px;">
+        <span class="lbl">今月使えるお金</span>
+        <div class="yen" style="font-size: 30px; font-weight: 900;" id="canUse"></div>
+        <span class="note" id="canUseNote"></span>
       </div>
-    </form>
-    <div class="section">
-      <h2>換算するもの</h2>
-      <p>浮いたお金を、身の回りの何に置き換えて見たい？ いつも買うものや、欲しいものを入れてね。</p>
-      <div id="thingList" class="things"></div>
-      <form id="thingForm" class="thing-add">
-        <label class="field">なに？<input id="t-name" type="text" maxlength="20" placeholder="例：タピオカ"></label>
-        <label class="field">値段<input id="t-price" type="number" inputmode="numeric" min="1" step="1" placeholder="600"></label>
-        <label class="field">数え方<input id="t-unit" type="text" maxlength="4" placeholder="杯"></label>
-        <button class="btn" type="submit">追加</button>
-      </form>
+      <span class="lbl" style="padding-top: 4px;">よく変えるもの</span>
+      <button class="menu" type="button" data-do="setPage" data-arg="money"><span><b>お金の予定</b><br><span class="note">収入・固定費・月に残したい額</span></span><i aria-hidden="true">›</i></button>
+      <span class="lbl" style="padding-top: 4px;">たまに</span>
+      <button class="menu" type="button" data-do="setPage" data-arg="buttons"><span><b>記録ボタン</b><br><span class="note">カテゴリ・金額ボタンを並べかえ／追加</span></span><i aria-hidden="true">›</i></button>
+      <button class="menu" type="button" data-do="setPage" data-arg="actions"><span><b>節約アクション</b><br><span class="note" id="actNames"></span></span><i aria-hidden="true">›</i></button>
+      <button class="menu" type="button" data-do="setPage" data-arg="other"><span><b>そのほか</b><br><span class="note">換算するもの・バックアップ</span></span><i aria-hidden="true">›</i></button>
     </div>
-    <div class="section">
-      <h2>目標</h2>
-      <p>浮いたお金で何を買いたい？ いくつでも追加できて、全部いっしょに貯まっていきます（追加した日からの節約額で数えます）。</p>
-      <div id="goalEditList" class="things"></div>
-      <form id="goalForm" class="goal-add">
-        <label class="field">欲しいもの<input id="g-name" type="text" maxlength="30" placeholder="例：韓国旅行"></label>
-        <label class="field">金額<input id="g-amount" type="number" inputmode="numeric" min="1" step="1" placeholder="50000"></label>
-        <button class="btn" type="submit">目標を追加</button>
-      </form>
-      <div id="doneBox" hidden>
-        <p>かなえた目標</p>
-        <ul class="done-list" id="doneList"></ul>
-      </div>
-    </div>
-    <div class="section">
-      <h2>データ</h2>
-      <p class="save-note" id="saveNote">記録はこの端末に保存されます。</p>
-      <button class="btn danger" type="button" id="resetBtn">すべての記録を消す</button>
-    </div>
+    <div id="setSub" class="view" hidden></div>
   </section>
 </main>
 
 <nav aria-label="画面の切り替え">
   <div class="tabs">
-    <button type="button" data-view="home" aria-current="page">ホーム</button>
-    <button type="button" data-view="log">履歴</button>
-    <button type="button" data-view="settings">設定</button>
+    <button type="button" data-do="tab" data-arg="home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 L12 4 L20 11 V20 H14 V14 H10 V20 H4 Z"/></svg>ホーム</button>
+    <button type="button" data-do="tab" data-arg="hist"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="3"/><path d="M4 10 H20 M8 3 V7 M16 3 V7"/></svg>履歴</button>
+    <button type="button" data-do="tab" data-arg="save"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="13" rx="8" ry="6"/><path d="M10 8 H14 M8 18 V20 M16 18 V20"/></svg>貯金</button>
+    <button type="button" data-do="tab" data-arg="set"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7 H20 M4 12 H20 M4 17 H20"/><circle cx="9" cy="7" r="2" fill="#FFFFFF"/><circle cx="15" cy="12" r="2" fill="#FFFFFF"/><circle cx="8" cy="17" r="2" fill="#FFFFFF"/></svg>設定</button>
   </div>
 </nav>
 
+<div class="sheet" id="sheet" hidden>
+  <button class="sheet-bg" type="button" data-do="closeSheet" aria-label="とじる"></button>
+  <div class="sheet-box" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-head"><b id="sheetTitle"></b><button class="pill" type="button" data-do="closeSheet">とじる</button></div>
+    <div id="sheetBody" style="display: flex; flex-direction: column; gap: 12px;"></div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" hidden>
   <span id="toastText"></span>
-  <button type="button" id="toastUndo">取り消す</button>
+  <button type="button" data-do="undo">取り消す</button>
 </div>
+<input type="file" id="importFile" accept="application/json,.json" hidden>
 
 <script>
 (() => {
-  const KEY = "jisui-savings-v1";
+  const KEY = "kakeibo-v2";
+  const OLD_KEY = "jisui-savings-v1";
+  const DAY = 864e5, WEEK = 7 * DAY;
   const MEALS = { b: "朝", l: "昼", d: "夜" };
-  // 換算するもの（設定で自分の身の回りのものに変えられる）
   const DEFAULT_THINGS = [
     { name: "フラペチーノ", unit: "杯", price: 700 },
     { name: "コンビニスイーツ", unit: "個", price: 350 },
@@ -469,70 +415,97 @@
     { name: "ネイル", unit: "回", price: 6000 },
     { name: "推しのライブ", unit: "回", price: 9800 },
   ];
-  const things = () => (state.settings.things && state.settings.things.length ? state.settings.things : DEFAULT_THINGS);
-  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const DEFAULTS = () => ({
-    v: 1,
-    demo: false,
-    settings: {
-      meals: { b: { out: 450, cook: 150 }, l: { out: 900, cook: 300 }, d: { out: 1300, cook: 450 } },
-      goals: [{ id: "goal0", name: "旅行の資金", amount: 30000, start: 0 }],
-      mainGoal: "goal0",
-      things: DEFAULT_THINGS.map((t) => ({ ...t })),
-    },
-    entries: [],
-    groceries: [],
-  });
+  const DEFAULT_CATS = ["食材", "外食", "カフェ・おやつ", "日用品", "服・美容", "推し活・遊び", "交通", "その他"];
 
   const $ = (id) => document.getElementById(id);
+  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const yen = (n) => "¥" + Math.round(n).toLocaleString("ja-JP");
-  const saved = (e) => Math.max(0, e.o - e.c);
-  const monthKey = (t) => { const d = new Date(t); return d.getFullYear() * 12 + d.getMonth(); };
-  const dayKey = (t) => { const d = new Date(t); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); };
-  const num = (v, fallback) => { const n = Number(v); return Number.isFinite(n) && n >= 0 ? Math.round(n) : fallback; };
+  const commas = (n) => Math.round(n).toLocaleString("ja-JP");
+  const num = (v, fb) => { const n = Number(v); return Number.isFinite(n) && n >= 0 ? Math.round(n) : fb; };
+  const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  const sum = (arr, f = (x) => x.a) => arr.reduce((s, x) => s + (f(x) || 0), 0);
 
-  // ---- お試しデータ（初回のみ） ----
-  function demoState() {
-    const s = DEFAULTS();
-    s.demo = true;
-    const now = new Date();
-    const pattern = ["ld", "d", "bld", "", "d", "ld", "bd", "d", "l", "d", "bld", "d"];
-    pattern.forEach((meals, i) => {
-      for (const m of meals) {
-        const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - (pattern.length - 1 - i),
-          m === "b" ? 8 : m === "l" ? 12 : 19, 30);
-        if (d > now) continue;
-        const base = s.settings.meals[m];
-        s.entries.push({ id: "demo" + i + m, t: d.getTime(), m, o: base.out, c: base.cook });
-      }
-    });
-    [[10, 4280], [6, 860], [2, 1530]].forEach(([ago, a], i) => {
-      const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ago, 18, 0);
-      s.groceries.push({ id: "demog" + i, t: d.getTime(), a });
-    });
+  // ---- 日付 ----
+  const dayStart = (t) => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); };
+  const weekStart = (t) => { const d = new Date(dayStart(t)); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d.getTime(); };
+  const mk = (t) => { const d = new Date(t); return d.getFullYear() * 12 + d.getMonth(); };
+  const mStart = (k) => new Date(Math.floor(k / 12), k % 12, 1).getTime();
+  const mEnd = (k) => mStart(k + 1);
+  const mName = (k) => (k % 12) + 1 + "月";
+  const md = (t) => { const d = new Date(t); return d.getMonth() + 1 + "/" + d.getDate(); };
+  const dayOn = (k, day) => {
+    const y = Math.floor(k / 12), m = k % 12, last = new Date(y, m + 1, 0).getDate();
+    return new Date(y, m, Math.min(Math.max(1, day), last), 9).getTime();
+  };
+  const inRange = (t, a, b) => t >= a && t < b;
+
+  // ---- データ ----
+  function defaults() {
+    return {
+      v: 2,
+      settings: {
+        cats: [...DEFAULT_CATS],
+        amts: [300, 500, 1000, 2000, 3000, 5000],
+        incAmts: [1000, 3000, 5000, 10000, 30000, 50000],
+        allowance: { amount: 80000, day: 1 },
+        job: { day: 15, last: 0 },
+        fixed: [
+          { id: "f1", name: "スマホ代", amount: 3000, day: 27 },
+          { id: "f2", name: "光熱費", amount: 6000, day: 26 },
+          { id: "f3", name: "サブスク", amount: 980, day: 1 },
+        ],
+        keep: 20000,
+        meals: { b: { out: 450, cook: 150 }, l: { out: 900, cook: 300 }, d: { out: 1300, cook: 450 } },
+        actions: [
+          { id: "cook", name: "作った！", cook: true },
+          { id: "bottle", name: "水筒", gain: 150 },
+          { id: "cafe", name: "カフェがまん", gain: 700 },
+        ],
+        things: DEFAULT_THINGS.map((t) => ({ ...t })),
+        goals: [],
+        mainGoal: null,
+        since: Date.now(),
+        reviewed: false,
+      },
+      tx: [],     // {id, t, k: "out"|"in", c: カテゴリ, a: 金額, src: "btn"|"auto"|"fixed"|"job"|"check", ref?}
+      acts: [],   // {id, t, act, name, g: 浮いた額, m?: 朝昼夜}
+      plans: {},  // 週の始まり(月曜) → 今週使う予定の額
+      checks: [], // {t, now: 手元のお金}
+      auto: {},   // 自動で入れた仕送り・固定費 "月:id"
+      skip: {},   // バイト代なしの月
+    };
+  }
+  // 自炊だけの版（v1）の記録を引き継ぐ。目標は引き継がない
+  function fromV1(old) {
+    const s = defaults();
+    if (old.settings && old.settings.meals) s.settings.meals = old.settings.meals;
+    if (old.settings && Array.isArray(old.settings.things) && old.settings.things.length) s.settings.things = old.settings.things;
+    if (old.demo) return s;
+    s.acts = (old.entries || []).map((e) => ({ id: e.id, t: e.t, act: "cook", name: "作った！", m: e.m, g: Math.max(0, e.o - e.c) }));
+    s.tx = (old.groceries || []).map((g) => ({ id: g.id, t: g.t, k: "out", c: "食材", a: g.a, src: "btn" }));
     return s;
   }
+  function repair(s) {
+    const d = defaults();
+    for (const k of ["tx", "acts", "checks"]) if (!Array.isArray(s[k])) s[k] = [];
+    for (const k of ["plans", "auto", "skip"]) if (!s[k] || typeof s[k] !== "object") s[k] = {};
+    s.settings = { ...d.settings, ...(s.settings || {}) };
+    return s;
+  }
+  const isV2 = (s) => s && s.v === 2 && Array.isArray(s.tx);
+
+  let state = null;
+  try { state = JSON.parse(localStorage.getItem(KEY)); } catch { state = null; }
+  if (!isV2(state)) {
+    let old = null;
+    try { old = JSON.parse(localStorage.getItem(OLD_KEY)); } catch { old = null; }
+    state = old && Array.isArray(old.entries) ? fromV1(old) : defaults();
+  }
+  repair(state);
+  const S = () => state.settings;
 
   // ---- 保存（端末内。claude.ai 上ではアカウントにも保存） ----
-  let state;
-  try { state = JSON.parse(localStorage.getItem(KEY)); } catch { state = null; }
-  if (!state || !Array.isArray(state.entries)) state = demoState();
-  if (!Array.isArray(state.groceries)) state.groceries = [];
-  if (!Array.isArray(state.settings.things)) state.settings.things = DEFAULT_THINGS.map((t) => ({ ...t }));
-  migrateGoals(state);
-
-  // 以前の「目標1つ」のデータを、複数の目標の形に移す
-  function migrateGoals(st) {
-    if (Array.isArray(st.settings.goals)) return;
-    const g = st.settings.goal || { name: "旅行の資金", amount: 30000 };
-    st.settings.goals = [{ id: "goal0", name: g.name, amount: g.amount, start: 0 }];
-    st.settings.mainGoal = "goal0";
-    delete st.settings.goal;
-  }
-
-  let cloud = null; // { ref }
-  let writing = false, pending = false;
-
+  let cloud = null, writing = false, pending = false;
   function persist() {
     try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {}
     if (cloud) pushCloud();
@@ -554,457 +527,671 @@
       const ref = db.doc("data/users/" + id + "/state");
       const snap = await ref.get();
       cloud = { ref };
-      $("saveNote").textContent = "記録はあなたのアカウントに保存されます（ほかの人には見えません）。";
       const remote = snap.exists ? JSON.parse(snap.data().json || "null") : null;
-      if (remote && Array.isArray(remote.entries)) {
-        state = remote;
-        if (!Array.isArray(state.groceries)) state.groceries = [];
-        if (!Array.isArray(state.settings.things)) state.settings.things = DEFAULT_THINGS.map((t) => ({ ...t }));
-        migrateGoals(state);
-        try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {}
-        renderAll();
-      } else if (!state.demo) {
-        pushCloud();
-      }
+      if (isV2(remote)) { state = repair(remote); }
+      else if (remote && Array.isArray(remote.entries)) { state = repair(fromV1(remote)); }
+      autoPost();
+      persist();
+      renderAll();
     } catch { cloud = null; }
   }
 
+  // 仕送りと固定費は、その日が来たら自動で記録する
+  function autoPost() {
+    const now = Date.now(), st = S();
+    let changed = false;
+    for (let k = mk(st.since); k <= mk(now); k++) {
+      const items = [
+        { id: "allow", k: "in", c: "仕送り", a: st.allowance.amount, day: st.allowance.day, src: "auto" },
+        ...st.fixed.map((f) => ({ id: f.id, k: "out", c: f.name, a: f.amount, day: f.day, src: "fixed" })),
+      ];
+      for (const it of items) {
+        const key = k + ":" + it.id;
+        if (state.auto[key] || !(it.a > 0)) continue;
+        const t = dayOn(k, it.day);
+        if (t > now) continue;
+        state.auto[key] = 1;
+        state.tx.push({ id: uid(), t, k: it.k, c: it.c, a: it.a, src: it.src, ref: it.id });
+        changed = true;
+      }
+    }
+    if (changed) persist();
+  }
+  // 設定で額を直したら、今月もう入れた分もその額にそろえる
+  function syncAuto(ref, a, c) {
+    const k = mk(Date.now());
+    state.tx.forEach((x) => { if (x.ref === ref && mk(x.t) === k) { x.a = a; if (c) x.c = c; } });
+  }
+
   // ---- 計算 ----
-  // 月の途中は目安の材料費で計算し、月が終わったら「食材費の合計」で確定する
-  function monthStats(key) {
-    const es = state.entries.filter((e) => monthKey(e.t) === key);
-    const gs = state.groceries.filter((g) => monthKey(g.t) === key);
-    const out = es.reduce((a, e) => a + e.o, 0);
-    const estimate = es.reduce((a, e) => a + saved(e), 0);
-    const food = gs.reduce((a, g) => a + g.a, 0);
-    const current = key === monthKey(Date.now());
-    const final = !current && gs.length > 0;
+  function monthCalc(k) {
+    const a = mStart(k), b = mEnd(k);
+    const tx = state.tx.filter((x) => inRange(x.t, a, b));
+    const ins = tx.filter((x) => x.k === "in"), outs = tx.filter((x) => x.k === "out");
     return {
-      key, count: es.length, shops: gs.length, out, food, estimate, final,
-      actual: out - food,
-      perMeal: es.length && gs.length ? food / es.length : null,
-      // 一度貯まったお金は減らさない。食材費は実際の1食単価を知るためだけに使う
-      saved: estimate,
+      k, a, b, tx,
+      inc: sum(ins), out: sum(outs),
+      vari: sum(outs.filter((x) => x.src !== "fixed")),
+      left: sum(ins) - sum(outs),
+      g: sum(state.acts.filter((x) => inRange(x.t, a, b)), (x) => x.g),
     };
   }
-  function allMonths() {
-    const keys = new Set([...state.entries, ...state.groceries].map((x) => monthKey(x.t)));
-    return [...keys].sort((a, b) => b - a).map(monthStats);
+  const fixedTotal = () => sum(S().fixed, (f) => f.amount);
+  function expectedIncome(k, m) {
+    let e = m.inc;
+    if (!state.auto[k + ":allow"]) e += S().allowance.amount || 0;
+    if (!m.tx.some((x) => x.src === "job") && !state.skip[k + ":job"]) e += S().job.last || 0;
+    return e;
   }
-  function sums() {
-    const cur = monthStats(monthKey(Date.now()));
-    const all = allMonths().reduce((a, m) => a + m.saved, 0);
-    return { all: Math.max(0, all), month: cur.estimate, monthCount: cur.count, cur };
+  const weekVari = (ws) => sum(state.tx.filter((x) => x.k === "out" && x.src !== "fixed" && inRange(x.t, ws, ws + WEEK)));
+  function nowCalc() {
+    const now = Date.now(), k = mk(now), m = monthCalc(k), ws = weekStart(now);
+    const exp = expectedIncome(k, m), fx = fixedTotal(), keep = S().keep || 0;
+    const canUse = exp - fx - keep;
+    const from = Math.max(ws, m.a);
+    const before = sum(m.tx.filter((x) => x.k === "out" && x.src !== "fixed" && x.t < from));
+    const weeksLeft = Math.max(1, (m.b - from) / WEEK);
+    const suggest = Math.max(0, Math.floor((canUse - before) / weeksLeft / 500) * 500);
+    const plan = state.plans[ws];
+    const budget = plan ?? suggest;
+    const spent = weekVari(ws);
+    const restWeeks = Math.max(0, m.b - (ws + WEEK)) / WEEK;
+    const will = Math.round((exp - fx - m.vari - Math.max(0, budget - spent) - restWeeks * budget) / 100) * 100;
+    return { now, k, m, ws, exp, fx, keep, canUse, suggest, plan, budget, spent, left: budget - spent, monthLeft: canUse - m.vari, will };
   }
-  // 目標は、作った日からの節約額で貯まっていく（ほかの目標を買っても減らない）
-  function goalSaved(g) {
-    return state.entries.reduce((a, e) => a + (e.t >= (g.start || 0) ? saved(e) : 0), 0);
+  // 豚の貯金箱: 終わった月の「残ったお金」。マイナスの月は 0 として扱い、減らさない
+  function doneMonths() {
+    const out = [];
+    for (let k = mk(S().since); k < mk(Date.now()); k++) out.push(monthCalc(k));
+    return out;
   }
-  const activeGoals = () => state.settings.goals.filter((g) => !g.done);
-  function mainGoal() {
-    const act = activeGoals();
-    return act.find((g) => g.id === state.settings.mainGoal) || act[0] || null;
-  }
+  const pigTotal = () => sum(doneMonths(), (m) => Math.max(0, m.left));
+  const goalSaved = (g) => sum(doneMonths().filter((m) => m.k >= mk(g.start)), (m) => Math.max(0, m.left));
+  const activeGoals = () => S().goals.filter((g) => !g.done);
+  const mainGoal = () => { const a = activeGoals(); return a.find((g) => g.id === S().mainGoal) || a[0] || null; };
   function streak() {
-    const days = new Set(state.entries.map((e) => dayKey(e.t)));
-    const d = new Date();
-    if (!days.has(dayKey(d))) d.setDate(d.getDate() - 1);
+    const days = new Set(state.acts.map((x) => dayStart(x.t)));
+    let d = dayStart(Date.now());
+    if (!days.has(d)) d = dayStart(d - DAY / 2);
     let n = 0;
-    while (days.has(dayKey(d))) { n++; d.setDate(d.getDate() - 1); }
+    while (days.has(d)) { n++; d = dayStart(d - DAY / 2); }
     return n;
   }
+  function catSums(a, b) {
+    const o = {};
+    state.tx.filter((x) => x.k === "out" && x.src !== "fixed" && inRange(x.t, a, b)).forEach((x) => { o[x.c] = (o[x.c] || 0) + x.a; });
+    return o;
+  }
 
-  // ---- ホーム ----
-  let meal = (() => { const h = new Date().getHours(); return h < 4 ? "d" : h < 10 ? "b" : h < 16 ? "l" : "d"; })();
-  // 記録する日（null なら今日）。記録したら今日に戻す
-  let pickedDay = null;
-  const WD = ["日", "月", "火", "水", "木", "金", "土"];
-  const midnight = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
-  const isoDay = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
-  const dayLabel = (d) => (d.getMonth() + 1) + "/" + d.getDate() + "（" + WD[d.getDay()] + "）";
-  function stampFor(hour) {
-    if (!pickedDay) return Date.now();
-    const d = new Date(pickedDay); d.setHours(hour, 0, 0, 0); return d.getTime();
-  }
-  function renderWhen() {
-    const today = midnight(new Date());
-    const diff = pickedDay ? Math.round((today - pickedDay) / 86400000) : 0;
-    document.querySelectorAll(".when button").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.day) === diff && diff <= 1)));
-    const custom = diff > 1;
-    $("pickLabel").classList.toggle("on", custom);
-    $("pickText").textContent = custom ? dayLabel(pickedDay) : "日付をえらぶ";
-    $("dayPick").max = isoDay(today);
-    $("dayPick").value = isoDay(pickedDay || today);
-    $("pastNote").hidden = !pickedDay;
-    if (pickedDay) $("pastNote").textContent = dayLabel(pickedDay) + " の分として記録します";
-  }
-  let thingIdx = 0, thingPicked = false;
+  // ---- 画面の状態 ----
+  let view = "home", setPage = null;
+  let histK = mk(Date.now()), selDay = dayStart(Date.now());
+  let sheet = null, lastUndo = null, toastTimer = null;
+  let bubbleMsg = null;
 
-  function currentAmounts() {
-    const base = state.settings.meals[meal];
-    if ($("tweak").hidden) return { o: base.out, c: base.cook };
-    return { o: num($("tOut").value, base.out), c: num($("tCook").value, base.cook) };
+  // ---- 記録 ----
+  function sheetTime() {
+    if (!sheet || sheet.day === "today") return Date.now();
+    if (sheet.day === "yday") return dayStart(Date.now()) - DAY + 12 * 36e5;
+    const [y, m, d] = String(sheet.day).split("-").map(Number);
+    const t = new Date(y, m - 1, d, 12).getTime();
+    return Number.isFinite(t) ? Math.min(t, Date.now()) : Date.now();
   }
-  function renderCook() {
-    renderWhen();
-    document.querySelectorAll(".seg button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.meal === meal)));
-    const base = state.settings.meals[meal];
-    $("tOut").value = base.out;
-    $("tCook").value = base.cook;
-    renderGoSub();
+  function after(msg, undo, toastText) {
+    persist();
+    closeSheet();
+    cheer(msg);
+    lastUndo = undo;
+    showToast(toastText);
+    renderAll();
   }
-  function renderGoSub() {
-    const a = currentAmounts();
-    $("goSub").textContent = MEALS[meal] + "ごはん　+" + yen(Math.max(0, a.o - a.c)) + " 浮く";
+  function addTx(k, c, a, src) {
+    if (!(a > 0)) return;
+    const x = { id: uid(), t: sheetTime(), k, c, a, src };
+    state.tx.push(x);
+    const day = sheet && sheet.day !== "today" ? md(x.t) + "の" : "";
+    let msg;
+    if (k === "out") {
+      const c2 = nowCalc();
+      msg = day + c + " " + yen(a) + " 記録したよ！" + (c2.left >= 0 ? "今週あと" + yen(c2.left) + "♪" : "今週は" + yen(-c2.left) + "オーバー。来週ゆるっと調整しよ");
+    } else {
+      msg = c + " +" + yen(a) + " 入ったよ！今月使える額にプラスしたよ";
+    }
+    after(msg, () => { state.tx = state.tx.filter((y) => y.id !== x.id); }, (k === "out" ? "支出 " : "収入 ") + c + " " + yen(a));
   }
+  function addAct(act, g, m) {
+    const x = { id: uid(), t: sheetTime(), act: act.id, name: act.name, g, m };
+    state.acts.push(x);
+    const msg = act.cook ? "+" + yen(g) + "！自炊えらすぎ〜！" : act.name + "で +" + yen(g) + "！ちりつも♪";
+    after(msg, () => { state.acts = state.acts.filter((y) => y.id !== x.id); }, act.name + (m ? "（" + MEALS[m] + "）" : "") + " +" + yen(g));
+  }
+
+  // ---- 表示 ----
+  function cheer(msg) {
+    bubbleMsg = msg;
+    const el = $("mascot");
+    el.classList.remove("cheer"); void el.getBoundingClientRect(); el.classList.add("cheer");
+    setTimeout(() => el.classList.remove("cheer"), 1300);
+  }
+  function showToast(text) {
+    $("toastText").textContent = text;
+    $("toast").hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { $("toast").hidden = true; lastUndo = null; }, 4500);
+  }
+  function defaultBubble(c) {
+    const day = new Date().getDay();
+    if (c.left < 0) return "今週は" + yen(-c.left) + "オーバー。来週ゆるっと調整しよ";
+    if (day === 0) return "日曜日！残高チェックで1週間をしめくくろ〜";
+    if (c.spent === 0) return "今週はまだ" + yen(c.left) + "使えるよ。いいスタート！";
+    return "今週はまだ" + yen(c.left) + "使えるよ。いい感じ〜";
+  }
+
   function renderHome() {
-    const s = sums();
-    const now = new Date();
-    $("monthLabel").textContent = (now.getMonth() + 1) + "月　自炊で浮いたお金";
-    $("monthTotal").innerHTML = "<small>¥</small>" + Math.round(s.month).toLocaleString("ja-JP");
-    // 自分で切り替えるまでは、1つ以上になるいちばん高いものを見せる（0杯分はさみしいので）
-    if (!thingPicked) {
-      const list = things().map((x, i) => [x, i]);
-      const ok = list.filter(([x]) => s.month >= x.price).sort((a, b) => b[0].price - a[0].price);
-      thingIdx = ok.length ? ok[0][1] : list.sort((a, b) => a[0].price - b[0].price)[0][1];
-    }
-    if (thingIdx >= things().length) thingIdx = 0;
-    const t = things()[thingIdx];
-    $("swapName").textContent = t.name;
-    $("swapCount").textContent = Math.floor(s.month / t.price).toLocaleString("ja-JP");
-    $("swapUnit").textContent = t.unit + "分";
-    $("chips").innerHTML = things().filter((x, i) => i !== thingIdx && s.month >= x.price).map((x) =>
-      '<span class="chip">' + esc(x.name) + ' <b class="yen">' + Math.floor(s.month / x.price).toLocaleString("ja-JP") + "</b>" + esc(x.unit) + "</span>"
-    ).join("");
-    $("allTotal").textContent = yen(s.all);
-    $("streak").textContent = streak();
-    $("monthCount").textContent = s.monthCount;
-    $("demoBar").hidden = !state.demo;
+    const c = nowCalc(), st = S();
+    $("bubble").textContent = bubbleMsg || defaultBubble(c);
+    $("setupCard").hidden = st.reviewed;
+    $("weekLeft").textContent = c.left < 0 ? yen(-c.left) + "オーバー" : yen(c.left);
+    $("weekLeft").style.color = c.left < 0 ? "var(--accent-text)" : "";
+    const pct = c.budget > 0 ? Math.min(100, (c.spent / c.budget) * 100) : (c.spent > 0 ? 100 : 0);
+    $("weekBar").style.width = pct + "%";
+    $("weekBar").style.background = c.left < 0 ? "var(--accent)" : "var(--gold)";
+    $("weekPlan").textContent = "今週の予定 " + yen(c.budget) + (c.plan == null ? "（おすすめ）" : "");
+    $("weekSpent").textContent = "支出 " + yen(c.spent);
+    $("monthLeft").textContent = c.monthLeft < 0 ? "-" + yen(-c.monthLeft) : yen(c.monthLeft);
+    $("monthLeft").style.color = c.monthLeft < 0 ? "var(--accent-text)" : "";
+    $("willLeft").textContent = c.will < 0 ? "-" + yen(-c.will) : yen(c.will);
+    $("willLeft").style.color = c.will < 0 ? "var(--accent-text)" : "var(--gold-text)";
+    $("monthInc").textContent = yen(c.m.inc);
 
-    const c = s.cur;
-    $("shopLabel").textContent = (now.getMonth() + 1) + "月の食材費";
-    $("shopTotal").textContent = yen(c.food);
-    $("shopNote").innerHTML = c.shops && c.count
-      ? "買い物 " + c.shops + "回 ÷ 自炊 " + c.count + "回 ＝ 1食 <b class=\"yen\">" + yen(c.perMeal) + "</b><br>" +
-        "月が終わったら、この単価で次の月の目安を合わせられます（貯まったお金は減らないよ）"
-      : "食材を買ったら、その金額を足していってね。月が終わると、実際の1食の値段がわかります。";
+    // 今週の予定がまだなら、おすすめの額を出す
+    $("planCard").hidden = c.plan != null;
+    $("planText").textContent = "今週は " + yen(c.suggest) + " くらいどう？";
+    const low = Math.floor((c.suggest * 0.75) / 500) * 500;
+    $("planLowBtn").textContent = "少なめ " + yen(low);
+    $("planLowBtn").hidden = low <= 0 || low === c.suggest;
 
-    const g = mainGoal();
-    const got = g ? goalSaved(g) : 0;
-    const p = g && g.amount > 0 ? Math.min(1, got / g.amount) : 0;
-    const act = activeGoals();
-    $("goalEyebrow").textContent = act.length > 1 ? "目標（" + act.length + "つ）" : "目標";
-    $("goalName").textContent = g ? g.name : "目標を決めよう";
-    $("goalPct").textContent = g ? Math.floor(p * 100) + "%" : "";
-    $("goalSub").textContent = !g ? "設定から欲しいものを追加してね"
-      : p >= 1 ? "達成！ " + yen(got) + " 貯まりました"
-      : yen(got) + " / " + yen(g.amount) + "（あと " + yen(g.amount - got) + "）";
-    $("boughtBtn").hidden = !(g && p >= 1);
-    $("goalList").innerHTML = act.length > 1
-      ? "<h3>ほかの目標（タップで豚に入れかえ）</h3>" + act.filter((x) => x !== g).map((x) => {
-          const v = goalSaved(x), q = x.amount > 0 ? Math.min(1, v / x.amount) : 0;
-          return '<button type="button" class="goal-row" data-goal="' + esc(x.id) + '"><b>' + esc(x.name) + '</b><span class="pc yen">' + Math.floor(q * 100) + "%</span>" +
-            '<span class="bar"><i style="width:' + (q * 100).toFixed(1) + '%"></i></span><small class="yen">' + yen(v) + " / " + yen(x.amount) + "</small></button>";
-        }).join("")
-      : "";
-    const top = 22, bottom = 102, h = (bottom - top) * p;
-    $("jarFill").setAttribute("y", String(bottom - h));
-    $("jarFill").setAttribute("height", String(h));
-    // コインの模様
-    let coins = "";
-    for (let y = bottom - 8, row = 0; y > bottom - h + 4; y -= 11, row++) {
-      for (let x = 26 + (row % 2) * 8; x < 124; x += 16) coins += '<ellipse cx="' + x + '" cy="' + y + '" rx="6" ry="2.6"/>';
-    }
-    $("coins").innerHTML = coins;
+    // 給料日
+    const today = new Date();
+    const gotJob = c.m.tx.some((x) => x.src === "job");
+    $("payCard").hidden = !(today.getDate() >= st.job.day && !gotJob && !state.skip[c.k + ":job"] && st.reviewed);
+    $("payText").textContent = st.job.day + "日！バイト代入った？" + (st.job.last ? "（先月 " + yen(st.job.last) + "）" : "");
+    $("paySameBtn").hidden = !st.job.last;
+    $("paySameBtn").textContent = "入った！" + yen(st.job.last || 0);
+
+    // 日曜（と月曜）は残高チェックの案内
+    const last = state.checks.length ? state.checks[state.checks.length - 1].t : 0;
+    const dow = today.getDay();
+    $("checkCard").hidden = !((dow === 0 || dow === 1) && last < dayStart(Date.now()) - DAY);
+
+    // さいきんの記録
+    const recent = [
+      ...state.tx.filter((x) => x.src !== "fixed" && x.src !== "auto").map((x) => ({ t: x.t, x })),
+      ...state.acts.map((x) => ({ t: x.t, x, act: true })),
+    ].sort((a, b) => b.t - a.t).slice(0, 3);
+    $("recent").innerHTML = recent.length ? recent.map(recRow).join("") : '<span class="note">まだ記録がないよ。下のボタンからどうぞ</span>';
+
+    // 節約アクション
+    const gWeek = sum(state.acts.filter((x) => inRange(x.t, c.ws, c.ws + WEEK)), (x) => x.g);
+    $("ganbariLbl").textContent = "節約できた？（今週のがんばり " + yen(gWeek) + "）";
+    $("acts").innerHTML = st.actions.map((a) => {
+      const gain = a.cook ? "最大+" + yen(Math.max(...Object.values(st.meals).map((m) => m.out - m.cook))) : "+" + yen(a.gain);
+      return `<button class="pill" type="button" data-do="act" data-arg="${esc(a.id)}">${esc(a.name)}<span>${gain}</span></button>`;
+    }).join("");
+  }
+  function recRow(r) {
+    const t = dayStart(r.t) === dayStart(Date.now()) ? "今日" : md(r.t);
+    const x = r.x;
+    if (r.act) return `<div class="list-row"><span class="note">${t}</span><span><span class="tag act">${esc(x.name)}${x.m ? "（" + MEALS[x.m] + "）" : ""}</span></span><b style="color: var(--mint-ink);">がんばり +${yen(x.g)}</b></div>`;
+    if (x.k === "in") return `<div class="list-row"><span class="note">${t}</span><span><span class="tag in">${esc(x.c)}</span></span><b style="color: var(--mint-ink);">+${yen(x.a)}</b></div>`;
+    return `<div class="list-row"><span class="note">${t}</span><span><span class="tag">${esc(x.c)}</span></span><b>${yen(x.a)}</b></div>`;
   }
 
-  // ---- 履歴 ----
-  let armedId = null;
-  function renderLog() {
-    $("logTotal").innerHTML = "<small>¥</small>" + Math.round(sums().all).toLocaleString("ja-JP");
-    const list = [...state.entries, ...state.groceries].sort((a, b) => b.t - a.t);
-    if (!list.length) { $("logList").innerHTML = '<p class="empty">まだ記録がありません。<br>ごはんを作ったら「作った！」を押してね。</p>'; return; }
-    const months = new Map(allMonths().map((m) => [m.key, m]));
-    const wd = ["日", "月", "火", "水", "木", "金", "土"];
-    const delBtn = (id) => '<button type="button" class="del' + (armedId === id ? " armed" : "") + '" data-id="' + id + '">' + (armedId === id ? "本当に消す" : "消す") + "</button>";
-    let html = "", lastMonth = null, lastDay = null;
-    for (const x of list) {
-      const mk = monthKey(x.t), dk = dayKey(x.t), d = new Date(x.t);
-      if (mk !== lastMonth) {
-        if (lastDay !== null) html += "</div>";
-        const m = months.get(mk);
-        const how = m.shops && m.count
-          ? "食材費 " + yen(m.food) + " ÷ " + m.count + "回<br>実際の1食 " + yen(m.perMeal) + (m.final ? "" : "（途中）")
-          : m.shops ? "食材費 " + yen(m.food) : "";
-        html += '<div class="month-head"><b class="yen">' + (d.getMonth() + 1) + "月 +" + yen(m.saved) + '</b><span class="yen">' + how + "</span></div>";
-        lastMonth = mk; lastDay = null;
+  function renderHist() {
+    const k = histK, m = monthCalc(k), now = Date.now(), today = dayStart(now);
+    $("histTitle").textContent = Math.floor(k / 12) + "年 " + mName(k);
+    $("histNextBtn").disabled = k >= mk(now);
+    $("histInc").textContent = yen(m.inc);
+    $("histOut").textContent = yen(m.out);
+    const byInc = {};
+    m.tx.filter((x) => x.k === "in").forEach((x) => { byInc[x.c] = (byInc[x.c] || 0) + x.a; });
+    if (!inRange(selDay, m.a, m.b)) selDay = k === mk(now) ? today : dayStart(m.b - DAY);
+    $("histIncChips").innerHTML = Object.entries(byInc).map(([c, a]) => `<span class="chip">${esc(c)} ${commas(a)}</span>`).join("");
+
+    const cells = [];
+    for (let ws = weekStart(m.a); ws < m.b; ws += WEEK) {
+      for (let i = 0; i < 7; i++) {
+        const d = dayStart(ws + i * DAY + DAY / 2);
+        if (!inRange(d, m.a, m.b)) { cells.push('<span class="day out" aria-hidden="true"></span>'); continue; }
+        const tx = state.tx.filter((x) => inRange(x.t, d, d + DAY));
+        const o = sum(tx.filter((x) => x.k === "out")), inc = sum(tx.filter((x) => x.k === "in"));
+        const g = state.acts.some((x) => inRange(x.t, d, d + DAY));
+        const cls = ["day", d === today ? "today" : "", d === selDay ? "sel" : "", d > today ? "future" : ""].join(" ");
+        const man = (n) => (n >= 10000 ? Math.round(n / 1000) / 10 + "万" : commas(n));
+        const short = "+" + man(inc);
+        cells.push(`<button class="${cls}" type="button" data-do="selDay" data-arg="${d}" aria-label="${new Date(d).getDate()}日" ${d > today ? "disabled" : ""}><b>${new Date(d).getDate()}</b><small>${o ? man(o) : ""}${g ? "●" : ""}&nbsp;</small><small class="inc">${inc ? short : "&nbsp;"}</small></button>`);
       }
-      if (dk !== lastDay) {
-        if (lastDay !== null) html += "</div>";
-        const dayTotal = state.entries.filter((e) => dayKey(e.t) === dk).reduce((a, e) => a + saved(e), 0);
-        html += '<div class="day"><h3><span>' + (d.getMonth() + 1) + "/" + d.getDate() + "（" + wd[d.getDay()] + '）</span><b class="yen">' + (dayTotal ? "+" + yen(dayTotal) : "") + "</b></h3>";
-        lastDay = dk;
-      }
-      html += "a" in x
-        ? '<div class="row"><span class="tag">買</span><span class="calc yen">食材の買い物<br><span class="minus">' + yen(x.a) + "</span></span>" + delBtn(x.id) + "</div>"
-        : '<div class="row"><span class="tag">' + MEALS[x.m] + '</span><span class="calc yen">外食 ' + yen(x.o) + " − 材料 " + yen(x.c) +
-          '<br><span class="plus">+' + yen(saved(x)) + "</span></span>" + delBtn(x.id) + "</div>";
+      if (ws > now) { cells.push("<span></span>"); continue; }
+      const w = weekVari(ws), plan = state.plans[ws];
+      const cur = ws + WEEK > now;
+      const cls = plan == null || cur ? "" : w <= plan ? "ok" : "over";
+      const note = cur ? "途中" : plan == null ? "" : w <= plan ? "◎" : "over";
+      cells.push(`<span class="wk ${cls}"><b>${commas(w)}</b><small>${note}</small></span>`);
     }
-    if (lastDay !== null) html += "</div>";
-    $("logList").innerHTML = html;
+    $("cal").innerHTML = cells.join("");
+
+    const items = [
+      ...state.tx.filter((x) => inRange(x.t, selDay, selDay + DAY)).map((x) => ({ x })),
+      ...state.acts.filter((x) => inRange(x.t, selDay, selDay + DAY)).map((x) => ({ x, act: true })),
+    ].sort((a, b) => a.x.t - b.x.t);
+    const sd = new Date(selDay);
+    $("selTitle").textContent = sd.getMonth() + 1 + "月" + sd.getDate() + "日";
+    const so = sum(items.filter((r) => !r.act && r.x.k === "out").map((r) => r.x));
+    $("selSum").textContent = so ? "支出 " + yen(so) : "";
+    $("selList").innerHTML = items.length ? items.map(({ x, act }) => {
+      const tag = act ? `<span class="tag act">${esc(x.name)}${x.m ? "（" + MEALS[x.m] + "）" : ""}</span>` : `<span class="tag ${x.k === "in" ? "in" : ""}">${esc(x.c)}${x.src === "check" ? "（残高チェック）" : ""}</span>`;
+      const amt = act ? `<b style="color: var(--mint-ink);">がんばり +${yen(x.g)}</b>` : x.k === "in" ? `<b style="color: var(--mint-ink);">+${yen(x.a)}</b>` : `<b>${yen(x.a)}</b>`;
+      return `<div class="rec"><span>${tag}</span>${amt}<button class="x" type="button" data-do="del" data-arg="${esc(x.id)}" aria-label="この記録を消す">×</button></div>`;
+    }).join("") : '<span class="note">この日は記録なし</span>';
+
+    const cs = {};
+    m.tx.filter((x) => x.k === "out").forEach((x) => { const c = x.src === "fixed" ? "固定費" : x.c; cs[c] = (cs[c] || 0) + x.a; });
+    const list = Object.entries(cs).sort((a, b) => b[1] - a[1]);
+    const max = list.length ? list[0][1] : 1;
+    $("catCard").hidden = !list.length;
+    $("cats").innerHTML = list.map(([c, a]) => `<div class="catbar"><b style="font-size: 13px;">${esc(c)}</b><div class="bar sm"><div style="width: ${Math.round((a / max) * 100)}%;"></div></div><span style="text-align: right;">${yen(a)}</span></div>`).join("");
   }
 
-  // ---- 設定 ----
-  let armedThing = null, armedGoal = null;
-  function renderSettings() {
-    for (const m of Object.keys(MEALS)) {
-      $("s-" + m + "-out").value = state.settings.meals[m].out;
-      $("s-" + m + "-cook").value = state.settings.meals[m].cook;
+  function renderSave() {
+    const g = mainGoal(), pig = pigTotal();
+    const saved = g ? goalSaved(g) : pig;
+    const pct = g ? Math.min(1, saved / Math.max(1, g.amount)) : 0;
+    const h = 80 * pct;
+    $("pigFill").setAttribute("y", String(102 - h));
+    $("pigFill").setAttribute("height", String(h));
+    $("pigName").textContent = g ? g.name : "貯まったお金";
+    $("pigPct").textContent = g ? Math.floor(pct * 100) + "%" : yen(pig);
+    $("pigAmt").textContent = g ? yen(saved) + " / " + yen(g.amount) : "目標を追加すると、ここで進み具合が見られるよ";
+    $("pigSvg").setAttribute("aria-label", g ? "豚の貯金箱。" + g.name + "まで" + Math.floor(pct * 100) + "%" : "豚の貯金箱。" + yen(pig));
+    const others = S().goals.filter((x) => !g || x.id !== g.id);
+    $("goals").innerHTML = (g ? [g, ...others] : others).map((x) => {
+      const sv = goalSaved(x), p = Math.min(100, Math.floor((sv / Math.max(1, x.amount)) * 100));
+      const btns = x.done ? '<span class="note">買った！</span>'
+        : `${x === g ? "" : `<button class="pill" type="button" data-do="mainGoal" data-arg="${esc(x.id)}">豚に表示</button>`}${p >= 100 ? `<button class="cta" type="button" data-do="buyGoal" data-arg="${esc(x.id)}">買った！</button>` : ""}`;
+      return `<div class="goal"><b>${esc(x.name)}</b><b style="color: var(--gold-text);">${p}%</b><div class="bar sm"><div style="width: ${p}%;"></div></div><span class="note">${yen(sv)} / ${yen(x.amount)}</span><span><button class="x" type="button" data-do="delGoal" data-arg="${esc(x.id)}" aria-label="${esc(x.name)}を消す">×</button></span><div class="goal-btns">${btns}</div></div>`;
+    }).join("");
+
+    // 月ごとの残ったお金
+    const c = nowCalc();
+    const months = doneMonths().slice(-5);
+    const maxLeft = Math.max(1, ...months.map((m) => m.left), c.will);
+    const rows = months.map((m) => m.left >= 0
+      ? `<div class="mrow"><b>${mName(m.k)}</b><div class="bar"><div style="width: ${Math.round((m.left / maxLeft) * 100)}%;"></div></div><span style="text-align: right;">${yen(m.left)}</span></div>`
+      : `<div class="mrow"><b>${mName(m.k)}</b><div class="bar"></div><span style="text-align: right; color: var(--accent-text);">${yen(-m.left)}オーバー</span></div>`);
+    rows.push(`<div class="mrow"><b>${mName(c.k)}</b><div class="bar"><div style="width: ${Math.max(0, Math.round((c.will / maxLeft) * 100))}%; opacity: .45;"></div></div><span style="text-align: right; color: var(--muted);">見込み ${c.will < 0 ? "-" : ""}${yen(Math.abs(c.will))}</span></div>`);
+    $("months").innerHTML = rows.join("");
+
+    // がんばり
+    const ma = mStart(c.k);
+    const acts = state.acts.filter((x) => x.t >= ma);
+    const total = sum(acts, (x) => x.g);
+    $("gTitle").textContent = "今月のがんばりで浮いたお金";
+    $("gTotal").textContent = yen(total);
+    const by = {};
+    acts.forEach((x) => { const b = by[x.act] || (by[x.act] = { name: x.name, n: 0, g: 0 }); b.n++; b.g += x.g; });
+    const ranks = Object.values(by).sort((a, b) => b.g - a.g);
+    $("ranks").innerHTML = ranks.length ? ranks.map((r, i) => `<div class="rank"><b style="color: var(--accent-text);">${i + 1}</b><span>${esc(r.name)}（${r.n}回）</span><b>${yen(r.g)}</b></div>`).join("")
+      : '<span class="note">ホームの「作った！」「水筒」などを押すと、ここに貯まっていくよ</span>';
+    const chips = S().things.map((t) => ({ t, n: Math.floor(total / t.price) })).filter((x) => x.n >= 1).slice(0, 3)
+      .map((x) => `<span class="chip">${esc(x.t.name)} ${x.n}${esc(x.t.unit)}分</span>`);
+    const sk = streak();
+    if (sk >= 2) chips.push(`<span class="chip">${sk}日連続</span>`);
+    $("gChips").innerHTML = chips.join("");
+
+    // 先月より減ったもの（同じ日数どうしで比べる）
+    const elapsed = c.now - ma;
+    const prevA = mStart(c.k - 1), prevB = Math.min(prevA + elapsed, mEnd(c.k - 1));
+    const cur = catSums(ma, c.now), prev = catSums(prevA, prevB);
+    const down = Object.keys(prev).map((k) => ({ c: k, d: prev[k] - (cur[k] || 0) })).filter((x) => x.d >= 300).sort((a, b) => b.d - a.d);
+    $("goodCard").hidden = !down.length;
+    if (down.length) {
+      $("goodText").textContent = down[0].c + "が " + yen(down[0].d) + " 減ったよ！";
+      $("goodSub").textContent = down[1] ? down[1].c + "も " + yen(down[1].d) + " 減ってる。いい感じ♪" : "先月の同じ日までとくらべてるよ";
     }
-    const last = allMonths().find((m) => m.final && m.count);
-    $("calibBox").hidden = !last;
-    if (last) {
-      const d = new Date(Math.floor(last.key / 12), last.key % 12, 1);
-      $("calibText").innerHTML = (d.getMonth() + 1) + "月の実際の材料費は 1食 <b class=\"yen\">" + yen(last.perMeal) + "</b> でした（食材費 " + yen(last.food) + " ÷ " + last.count + "回）。";
+
+    // 先月のふりかえり
+    const lm = doneMonths().slice(-1)[0];
+    $("retroCard").hidden = !lm;
+    if (lm) {
+      $("retroTitle").textContent = mName(lm.k) + "のふりかえり";
+      $("retroText").innerHTML = lm.left >= 0
+        ? `残ったお金 <b style="font-size: 20px;">${yen(lm.left)}</b><br>そのうち、がんばりで浮いた分 <b>${yen(Math.min(lm.g, lm.left))}</b>`
+        : `${yen(-lm.left)} オーバーだったよ。貯金箱は減らしてないから大丈夫<br>がんばりで浮いた分 <b>${yen(lm.g)}</b>`;
+      $("retroSub").textContent = lm.left >= S().keep ? "残したい額 " + yen(S().keep) + " 達成！えらい〜" : "残したい額 " + yen(S().keep) + " まで、あと " + yen(S().keep - Math.max(0, lm.left));
     }
-    $("thingList").innerHTML = things().map((x, i) =>
-      '<div class="thing"><b>' + esc(x.name) + '</b><span class="yen">' + yen(x.price) + " / 1" + esc(x.unit) + "</span>" +
-      '<button type="button" class="del' + (armedThing === i ? " armed" : "") + '" data-i="' + i + '">' + (armedThing === i ? "本当に消す" : "消す") + "</button></div>"
-    ).join("");
-    $("goalEditList").innerHTML = activeGoals().map((g) =>
-      '<div class="goal-edit"><b>' + esc(g.name) + '</b><span class="yen">' + yen(g.amount) + "</span>" +
-      '<button type="button" class="del' + (armedGoal === g.id ? " armed" : "") + '" data-goal="' + esc(g.id) + '">' + (armedGoal === g.id ? "本当に消す" : "消す") + "</button></div>"
-    ).join("") || '<p>まだ目標がありません。</p>';
-    const done = state.settings.goals.filter((g) => g.done);
-    $("doneBox").hidden = !done.length;
-    $("doneList").innerHTML = done.map((g) => { const d = new Date(g.done); return "<li>" + (d.getMonth() + 1) + "/" + d.getDate() + "　" + esc(g.name) + "（" + yen(g.amount) + "）</li>"; }).join("");
   }
 
-  function renderAll() { renderCook(); renderHome(); renderLog(); renderSettings(); say(idleLine(), false); }
+  function renderSet() {
+    const c = nowCalc();
+    $("canUse").textContent = yen(c.canUse);
+    $("canUseNote").textContent = "収入予定 " + yen(c.exp) + " − 固定費 " + yen(c.fx) + " − 残したい " + yen(c.keep);
+    $("actNames").textContent = S().actions.map((a) => a.name).join("・");
+    $("setTop").hidden = !!setPage;
+    $("setSub").hidden = !setPage;
+    if (setPage) $("setSub").innerHTML = SUB[setPage]();
+  }
+  const field = (label, attrs, value, type = "number") =>
+    `<label>${label}<input class="inp sm" ${attrs} type="${type}" ${type === "number" ? 'inputmode="numeric" min="0"' : ""} value="${esc(value)}"></label>`;
+  const SUB = {
+    money() {
+      const st = S();
+      return `<button class="back" type="button" data-do="setPage" data-arg="">‹ 設定</button><h1>お金の予定</h1>
+      <section class="card"><h2>毎月入るお金</h2>
+        <div class="erow" style="grid-template-columns: 1fr 96px 64px;"><b style="font-size: 14px;">仕送り<br><span class="note">自動で記録</span></b>${field("金額", 'data-f="allow.amount"', st.allowance.amount)}${field("日", 'data-f="allow.day" max="31"', st.allowance.day)}</div>
+        <div class="erow" style="grid-template-columns: 1fr 96px 64px;"><b style="font-size: 14px;">バイト代<br><span class="note">給料日に聞くね</span></b>${field("先月の額", 'data-f="job.last"', st.job.last)}${field("給料日", 'data-f="job.day" max="31"', st.job.day)}</div>
+        <span class="note">臨時の収入はホームの「＋収入」から</span>
+      </section>
+      <section class="card"><h2>毎月出ていくお金（固定費）</h2>
+        ${st.fixed.map((f) => `<div class="erow" style="grid-template-columns: 1fr 88px 56px 32px;">${field("名前", `data-fx="${esc(f.id)}:name"`, f.name, "text")}${field("金額", `data-fx="${esc(f.id)}:amount"`, f.amount)}${field("日", `data-fx="${esc(f.id)}:day" max="31"`, f.day)}<button class="x" type="button" data-do="delFixed" data-arg="${esc(f.id)}" aria-label="${esc(f.name)}を消す" style="align-self: end;">×</button></div>`).join("")}
+        <button class="add" type="button" data-do="addFixed">固定費を追加</button>
+        <span class="note">光熱費みたいに少し変わるものは、だいたいの額でOK。差は残高チェックで合うよ</span>
+      </section>
+      <section class="card"><label for="keepInp"><h2>月に残したい額</h2></label>
+        <input class="inp" id="keepInp" data-f="keep" type="number" inputmode="numeric" min="0" value="${st.keep}">
+        <span class="note">変えなければ毎月同じ額</span>
+      </section>`;
+    },
+    buttons() {
+      const st = S();
+      return `<button class="back" type="button" data-do="setPage" data-arg="">‹ 設定</button><h1>記録ボタン</h1>
+      <section class="card"><h2>カテゴリ</h2>
+        ${st.cats.map((c, i) => `<div class="erow" style="grid-template-columns: 1fr 40px 32px;"><input class="inp sm" data-cat="${i}" value="${esc(c)}" aria-label="カテゴリ名"><button class="x" type="button" data-do="upCat" data-arg="${i}" aria-label="上へ" ${i === 0 ? "disabled" : ""}>↑</button><button class="x" type="button" data-do="delCat" data-arg="${i}" aria-label="${esc(c)}を消す">×</button></div>`).join("")}
+        <div class="exact"><input class="inp sm" id="newCat" placeholder="新しいカテゴリ"><button class="cta" type="button" data-do="addCat" style="padding: 0 16px; font-size: 14px;">追加</button></div>
+      </section>
+      <section class="card"><h2>支出の金額ボタン</h2>
+        <div class="chips">${st.amts.map((a, i) => `<span class="chipbtn">${commas(a)}<button class="x" type="button" data-do="delAmt" data-arg="${i}" aria-label="${a}円のボタンを消す">×</button></span>`).join("")}</div>
+        <div class="exact"><input class="inp sm" id="newAmt" type="number" inputmode="numeric" min="1" placeholder="800"><button class="cta" type="button" data-do="addAmt" style="padding: 0 16px; font-size: 14px;">追加</button></div>
+      </section>`;
+    },
+    actions() {
+      const st = S();
+      return `<button class="back" type="button" data-do="setPage" data-arg="">‹ 設定</button><h1>節約アクション</h1>
+      <section class="card"><h2>作った！（自炊）</h2><span class="note">外で食べたらいくら？ 作るといくら？ の差が浮いたお金になるよ</span>
+        ${Object.keys(MEALS).map((m) => `<div class="erow" style="grid-template-columns: 32px 1fr 1fr;"><b>${MEALS[m]}</b>${field("外で食べたら", `data-meal="${m}:out"`, st.meals[m].out)}${field("作ると", `data-meal="${m}:cook"`, st.meals[m].cook)}</div>`).join("")}
+      </section>
+      <section class="card"><h2>そのほかのアクション</h2>
+        ${st.actions.filter((a) => !a.cook).map((a) => `<div class="erow" style="grid-template-columns: 1fr 96px 32px;">${field("名前", `data-ac="${esc(a.id)}:name"`, a.name, "text")}${field("浮く額", `data-ac="${esc(a.id)}:gain"`, a.gain)}<button class="x" type="button" data-do="delAction" data-arg="${esc(a.id)}" aria-label="${esc(a.name)}を消す" style="align-self: end;">×</button></div>`).join("")}
+        <button class="add" type="button" data-do="addAction">アクションを追加</button>
+      </section>`;
+    },
+    other() {
+      const st = S();
+      return `<button class="back" type="button" data-do="setPage" data-arg="">‹ 設定</button><h1>そのほか</h1>
+      <section class="card"><h2>換算するもの</h2><span class="note">がんばりで浮いたお金を「◯◯何個分」で見せるよ</span>
+        ${st.things.map((t, i) => `<div class="erow" style="grid-template-columns: 1fr 52px 80px 32px;">${field("名前", `data-th="${i}:name"`, t.name, "text")}${field("単位", `data-th="${i}:unit"`, t.unit, "text")}${field("値段", `data-th="${i}:price"`, t.price)}<button class="x" type="button" data-do="delThing" data-arg="${i}" aria-label="${esc(t.name)}を消す" style="align-self: end;">×</button></div>`).join("")}
+        <button class="add" type="button" data-do="addThing">追加</button>
+      </section>
+      <section class="card"><h2>バックアップ</h2>
+        <span class="note">${cloud ? "記録はあなたのアカウントに保存されています（ほかの人には見えません）。" : "記録はこの iPhone の中に保存されています。機種変更の前などに書き出しておくと安心。"}</span>
+        <div class="grid2"><button class="pill" type="button" data-do="exportData" style="min-height: 44px;">書き出す</button><button class="pill" type="button" data-do="importData" style="min-height: 44px;">読み込む</button></div>
+      </section>
+      <button class="danger" type="button" data-do="reset">すべての記録を消す</button>`;
+    },
+  };
 
-  // ---- おにぎりのセリフ ----
-  const CHEERS = [
-    "卵かけご飯だって立派な自炊だよ！",
-    "作ったぶんだけ、ちゃんと貯まってる♪",
-    "無理しないのがいちばん。できる日にやろ〜",
-    "冷凍ごはんは未来の自分へのプレゼント！",
-    "今日もおつかれさま。えらいよ〜",
-    "外食も楽しんでOK！そのぶん自炊でバランス♪",
-  ];
-  let cheerIdx = -1;
-  function idleLine() {
-    const today = state.entries.filter((e) => dayKey(e.t) === dayKey(Date.now())).length;
-    const st = streak(), s = sums();
-    const g = mainGoal();
-    if (!state.entries.length || state.demo) return "はじめまして！ごはん作ったら「作った！」を押してね。いっしょに貯めよ〜";
-    if (today >= 2) return "今日はもう" + today + "回も作ってる…！天才では？";
-    if (today === 1) return st >= 2 ? st + "日連続！この調子この調子♪" : "今日も作ってえらい！明日もゆるっといこ〜";
-    if (st >= 1) return "きのうまで" + st + "日連続！今日もつなげちゃう？";
-    if (g && g.amount > 0 && goalSaved(g) >= g.amount) return "「" + g.name + "」の目標、達成してるよ！すごすぎ〜！";
-    return "今日もなにか作ってみよ〜？卵かけご飯でもえらいよ！";
+  // ---- 記録シート ----
+  function openSheet(mode, extra) { sheet = { mode, day: "today", ...extra }; renderSheet(); }
+  function closeSheet() { sheet = null; renderSheet(); }
+  function dayPicker() {
+    const d = sheet.day, custom = d !== "today" && d !== "yday";
+    const max = new Date(), v = (x) => String(x).padStart(2, "0");
+    const maxStr = max.getFullYear() + "-" + v(max.getMonth() + 1) + "-" + v(max.getDate());
+    return `<div class="days"><button class="pill" type="button" data-do="day" data-arg="today" aria-pressed="${d === "today"}">今日</button><button class="pill" type="button" data-do="day" data-arg="yday" aria-pressed="${d === "yday"}">きのう</button><input type="date" id="sheetDate" max="${maxStr}" value="${custom ? esc(d) : ""}" aria-label="日付をえらぶ"></div>`;
   }
-  let sayTimer;
-  function say(text, cheer) {
-    const b = $("bubble");
-    b.textContent = text;
-    b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop");
-    const m = $("mascot");
-    clearTimeout(sayTimer);
-    m.classList.remove("cheer");
-    if (cheer) {
-      void m.getBoundingClientRect(); m.classList.add("cheer");
-      sayTimer = setTimeout(() => m.classList.remove("cheer"), 2600);
+  const exactRow = (ph, act, green) => `<label class="lbl" for="exact">細かく入れたいときは数字で</label><div class="exact"><input class="inp" id="exact" type="number" inputmode="numeric" min="1" placeholder="${ph}" value="${esc(sheet.exact || "")}"><button class="cta ${green ? "green" : ""}" type="button" data-do="${act}">記録</button></div>`;
+  function renderSheet() {
+    $("sheet").hidden = !sheet;
+    if (!sheet) return;
+    const st = S(), c = nowCalc();
+    const T = {
+      "out-cat": "支出：何に使った？", "out-amt": "支出：" + (sheet.cat || ""), "in-kind": "収入：どこから？",
+      "in-amt": "収入：" + (sheet.label || ""), cook: "作った！どのごはん？", plan: "今週使う予定の額",
+      check: "残高チェック", done: "チェックおつかれさま！",
+    };
+    $("sheetTitle").textContent = T[sheet.mode];
+    let h = "";
+    if (sheet.mode === "out-cat") {
+      h = `<div class="grid2">${st.cats.map((c2, i) => `<button class="tile" type="button" data-do="pickCat" data-arg="${i}" style="font-size: 15px;">${esc(c2)}</button>`).join("")}</div>`;
+    } else if (sheet.mode === "out-amt") {
+      h = `${dayPicker()}<span class="lbl">だいたいでOK</span><div class="grid3">${st.amts.map((a) => `<button class="tile" type="button" data-do="outAmt" data-arg="${a}" style="font-size: 18px;">${commas(a)}</button>`).join("")}</div>${exactRow("1280", "outExact")}`;
+    } else if (sheet.mode === "in-kind") {
+      h = `<div class="grid2"><button class="tile green" type="button" data-do="pickInc" data-arg="job" style="font-size: 15px;">バイト代</button><button class="tile green" type="button" data-do="pickInc" data-arg="extra" style="font-size: 15px;">臨時・その他</button><button class="tile green wide" type="button" data-do="pickInc" data-arg="allow" style="font-size: 14px; min-height: 44px;">仕送り（いつもと別に入ったとき）</button></div><span class="note">いつもの仕送りは毎月${st.allowance.day}日に自動で入るので押さなくてOK</span>`;
+    } else if (sheet.mode === "in-amt") {
+      const same = sheet.kind === "job" && st.job.last ? `<button class="tile green wide" type="button" data-do="inAmt" data-arg="${st.job.last}" style="font-size: 16px;">先月と同じ ${yen(st.job.last)}</button>` : "";
+      h = `${dayPicker()}<span class="lbl">だいたいでOK</span><div class="grid3">${same}${st.incAmts.map((a) => `<button class="tile green" type="button" data-do="inAmt" data-arg="${a}" style="font-size: 18px;">${commas(a)}</button>`).join("")}</div>${exactRow("3500", "inExact", true)}`;
+    } else if (sheet.mode === "cook") {
+      h = `${dayPicker()}<div class="grid3">${Object.keys(MEALS).map((m) => `<button class="tile" type="button" data-do="cook" data-arg="${m}" style="font-size: 18px; min-height: 72px;">${MEALS[m]}<br><span style="font-size: 13px; color: var(--mint-btn);">+${yen(Math.max(0, st.meals[m].out - st.meals[m].cook))}</span></button>`).join("")}</div><span class="note">外食との差額で計算してるよ（設定で変えられる）</span>`;
+    } else if (sheet.mode === "plan") {
+      h = `<span class="note">今月の残りから考えると、おすすめは <b>${yen(c.suggest)}</b></span><input class="inp" id="planInp" type="number" inputmode="numeric" min="0" value="${c.budget}" aria-label="今週使う予定の額"><button class="cta" type="button" data-do="planSet" style="padding: 14px; font-size: 18px;">これにする</button>`;
+    } else if (sheet.mode === "check") {
+      const last = state.checks[state.checks.length - 1];
+      h = `<span class="note">それぞれのアプリを開いて、ざっくり（千円単位でも）OK</span>
+        <label class="lbl" for="ckPay">PayPay の残高</label><input class="inp" id="ckPay" type="number" inputmode="numeric" min="0" value="${last ? last.pay : ""}">
+        <label class="lbl" for="ckBank">口座の残高</label><input class="inp" id="ckBank" type="number" inputmode="numeric" min="0" value="${last ? last.bank : ""}">
+        <label class="lbl" for="ckCard">クレカのまだ引き落とされていない額</label><input class="inp" id="ckCard" type="number" inputmode="numeric" min="0" value="${last ? last.card : ""}">
+        <button class="cta" type="button" data-do="checkDone" style="padding: 14px; font-size: 18px;">チェック完了</button>`;
+    } else if (sheet.mode === "done") {
+      const r = sheet.r;
+      h = r.first
+        ? `<span style="font-size: 15px;">手元のお金は <b>${yen(r.now)}</b>。<br>今回を基準にして、次のチェックから「実際に使った額」がわかるよ！</span><button class="cta" type="button" data-do="closeSheet" style="padding: 14px; font-size: 18px;">OK</button>`
+        : `<div class="result"><span>手元のお金（前回 ${yen(r.prev)}）</span><b>${yen(r.now)}</b><span>前回から実際に使った</span><b>${yen(r.used)}</b><span>記録した分（固定費こみ）</span><b>${yen(r.rec)}</b><span>記録してない分 →「その他」</span><b style="color: var(--accent-text);">${yen(r.diff)}</b></div>${r.diff > 0 ? "" : '<span class="note">記録とだいたい合ってたよ。すごい！</span>'}<button class="cta" type="button" data-do="closeSheet" style="padding: 14px; font-size: 18px;">OK</button>`;
     }
-  }
-  function cookLine(e) {
-    const st = streak(), s = sums();
-    const g = mainGoal();
-    const left = g ? g.amount - goalSaved(g) : 0;
-    const reach = things().filter((x) => s.month >= x.price);
-    const t = reach[Math.floor(Math.random() * reach.length)];
-    const lines = [
-      "+" + yen(saved(e)) + "！すごい、えらい〜！",
-    ];
-    if (t) lines.push("これで今月" + t.name + Math.floor(s.month / t.price) + t.unit + "ぶん浮いたよ♪");
-    if (st >= 2) lines.push(st + "日連続だよ！まじでえらい！");
-    if (g && left > 0) lines.push("「" + g.name + "」まで、あと" + yen(left) + "！");
-    if (g && left <= 0) lines.push("目標達成！！「" + g.name + "」いっちゃお〜！");
-    return lines[Math.floor(Math.random() * lines.length)];
+    $("sheetBody").innerHTML = h;
   }
 
   // ---- 操作 ----
-  let toastTimer, lastId = null;
-  function toast(text, undoable) {
-    $("toastText").textContent = text;
-    $("toastUndo").hidden = !undoable;
-    $("toast").hidden = false;
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => { $("toast").hidden = true; }, 4000);
+  const readExact = () => num(($("exact") || {}).value, 0);
+  const ACT = {
+    tab(v) {
+      view = v;
+      if (v === "set") setPage = null;
+      if (v === "hist") { histK = mk(Date.now()); selDay = dayStart(Date.now()); }
+      document.querySelectorAll("nav button").forEach((b) => b.setAttribute("aria-current", b.dataset.arg === v ? "page" : "false"));
+      ["home", "hist", "save", "set"].forEach((x) => { $("v-" + x).hidden = x !== v; });
+      renderAll();
+      window.scrollTo(0, 0);
+    },
+    setupGo() { ACT.tab("set"); ACT.setPage("money"); },
+    setPage(p) {
+      setPage = p || null;
+      if (p === "money" && !S().reviewed) { S().reviewed = true; persist(); }
+      renderSet();
+      window.scrollTo(0, 0);
+    },
+    openOut() { openSheet("out-cat"); },
+    openIn() { openSheet("in-kind"); },
+    openPlan() { openSheet("plan"); },
+    openCheck() { openSheet("check"); },
+    closeSheet() { closeSheet(); renderAll(); },
+    pickCat(i) { sheet.mode = "out-amt"; sheet.cat = S().cats[i]; renderSheet(); },
+    outAmt(v) { addTx("out", sheet.cat, num(v, 0), "btn"); },
+    outExact() { addTx("out", sheet.cat, readExact(), "btn"); },
+    pickInc(kind) {
+      sheet.mode = "in-amt"; sheet.kind = kind;
+      sheet.label = kind === "job" ? "バイト代" : kind === "allow" ? "仕送り" : "臨時・その他";
+      renderSheet();
+    },
+    inAmt(v) { addIncome(num(v, 0)); },
+    inExact() { addIncome(readExact()); },
+    day(arg) { sheet.exact = ($("exact") || {}).value; sheet.day = arg; renderSheet(); },
+    act(id) {
+      const a = S().actions.find((x) => x.id === id);
+      if (!a) return;
+      if (a.cook) openSheet("cook"); else { sheet = null; addAct(a, a.gain || 0); }
+    },
+    cook(m) {
+      const meal = S().meals[m];
+      addAct(S().actions.find((x) => x.cook), Math.max(0, meal.out - meal.cook), m);
+    },
+    planOk() { const c = nowCalc(); setPlan(c.ws, c.suggest); },
+    planLow() { const c = nowCalc(); setPlan(c.ws, Math.floor((c.suggest * 0.75) / 500) * 500); },
+    planSet() { const c = nowCalc(); setPlan(c.ws, num($("planInp").value, c.suggest)); closeSheet(); renderAll(); },
+    paySame() { sheet = { day: "today" }; addIncomeAs("job", S().job.last); },
+    payOther() { openSheet("in-amt", { kind: "job", label: "バイト代" }); },
+    paySkip() { state.skip[mk(Date.now()) + ":job"] = 1; persist(); renderAll(); },
+    checkDone() {
+      const pay = num($("ckPay").value, 0), bank = num($("ckBank").value, 0), card = num($("ckCard").value, 0);
+      const now = pay + bank - card, t = Date.now();
+      const prev = state.checks[state.checks.length - 1];
+      state.checks.push({ t, pay, bank, card, now });
+      if (!prev) { sheet = { mode: "done", r: { first: true, now } }; persist(); renderSheet(); renderAll(); return; }
+      const between = state.tx.filter((x) => x.t > prev.t && x.t <= t);
+      const incSince = sum(between.filter((x) => x.k === "in"));
+      const used = prev.now + incSince - now;
+      const rec = sum(between.filter((x) => x.k === "out"));
+      const diff = Math.max(0, Math.round((used - rec) / 100) * 100);
+      if (diff > 0) state.tx.push({ id: uid(), t, k: "out", c: "その他", a: diff, src: "check" });
+      persist();
+      bubbleMsg = "残高と合わせたよ！今週もおつかれさま〜";
+      sheet = { mode: "done", r: { prev: prev.now, now, used: Math.max(0, used), rec, diff } };
+      renderSheet(); renderAll();
+    },
+    undo() {
+      if (lastUndo) { lastUndo(); lastUndo = null; persist(); bubbleMsg = "取り消したよ"; renderAll(); }
+      $("toast").hidden = true;
+    },
+    histPrev() { histK--; renderHist(); },
+    histNext() { if (histK < mk(Date.now())) histK++; renderHist(); },
+    selDay(d) { selDay = Number(d); renderHist(); },
+    del(id) {
+      const tx = state.tx.find((x) => x.id === id), act = state.acts.find((x) => x.id === id);
+      if (tx) state.tx = state.tx.filter((x) => x.id !== id);
+      if (act) state.acts = state.acts.filter((x) => x.id !== id);
+      persist();
+      lastUndo = () => { if (tx) state.tx.push(tx); if (act) state.acts.push(act); };
+      showToast("記録を消したよ");
+      renderAll();
+    },
+    addGoal() {
+      const name = $("goalName").value.trim(), amount = num($("goalAmt").value, 0);
+      if (!name || !(amount > 0)) { $("goalName").focus(); return; }
+      const g = { id: uid(), name, amount, start: Date.now(), done: false };
+      S().goals.push(g);
+      if (!mainGoal() || S().goals.filter((x) => !x.done).length === 1) S().mainGoal = g.id;
+      persist(); renderAll();
+    },
+    mainGoal(id) { S().mainGoal = id; persist(); renderSave(); },
+    buyGoal(id) { const g = S().goals.find((x) => x.id === id); if (g) { g.done = true; bubbleMsg = g.name + "、おめでと〜！"; } persist(); renderAll(); },
+    delGoal(id) {
+      const g = S().goals.find((x) => x.id === id);
+      if (!g || !confirm("「" + g.name + "」の目標を消す？")) return;
+      S().goals = S().goals.filter((x) => x.id !== id); persist(); renderSave();
+    },
+    addFixed() { S().fixed.push({ id: uid(), name: "", amount: 0, day: 1 }); persist(); renderSet(); },
+    delFixed(id) { S().fixed = S().fixed.filter((f) => f.id !== id); persist(); renderSet(); },
+    addCat() { const v = $("newCat").value.trim(); if (v && !S().cats.includes(v)) { S().cats.push(v); persist(); } renderSet(); },
+    delCat(i) { if (S().cats.length > 1) { S().cats.splice(Number(i), 1); persist(); } renderSet(); },
+    upCat(i) { i = Number(i); if (i > 0) { const c = S().cats; [c[i - 1], c[i]] = [c[i], c[i - 1]]; persist(); } renderSet(); },
+    addAmt() { const v = num($("newAmt").value, 0); if (v > 0 && !S().amts.includes(v)) { S().amts.push(v); S().amts.sort((a, b) => a - b); persist(); } renderSet(); },
+    delAmt(i) { if (S().amts.length > 1) { S().amts.splice(Number(i), 1); persist(); } renderSet(); },
+    addAction() { S().actions.push({ id: uid(), name: "新しいアクション", gain: 300 }); persist(); renderSet(); },
+    delAction(id) { S().actions = S().actions.filter((a) => a.id !== id || a.cook); persist(); renderSet(); },
+    addThing() { S().things.push({ name: "", unit: "個", price: 500 }); persist(); renderSet(); },
+    delThing(i) { S().things.splice(Number(i), 1); persist(); renderSet(); },
+    exportData() {
+      const blob = new Blob([JSON.stringify(state, null, 1)], { type: "application/json" });
+      const a = document.createElement("a");
+      const d = new Date();
+      a.href = URL.createObjectURL(blob);
+      a.download = "kakeibo-" + d.getFullYear() + (d.getMonth() + 1) + d.getDate() + ".json";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    },
+    importData() { $("importFile").click(); },
+    reset() {
+      if (!confirm("すべての記録と設定を消す？ 元に戻せないよ")) return;
+      state = defaults(); persist(); bubbleMsg = null; ACT.tab("home");
+    },
+  };
+  function setPlan(ws, v) { state.plans[ws] = v; persist(); bubbleMsg = "今週の予定は " + yen(v) + " に決まり！"; renderAll(); }
+  function addIncome(v) { addIncomeAs(sheet.kind, v); }
+  function addIncomeAs(kind, v) {
+    if (!(v > 0)) return;
+    if (kind === "job") { S().job.last = v; addTx("in", "バイト代", v, "job"); }
+    else if (kind === "allow") addTx("in", "仕送り", v, "btn");
+    else addTx("in", "臨時・その他", v, "btn");
   }
 
-  document.querySelectorAll(".seg button").forEach((b) => b.addEventListener("click", () => { meal = b.dataset.meal; renderCook(); }));
-  $("tweakToggle").addEventListener("click", () => {
-    const open = $("tweak").hidden;
-    $("tweak").hidden = !open;
-    $("tweakToggle").setAttribute("aria-expanded", String(open));
-    $("tweakToggle").textContent = open ? "いつもの金額に戻す" : "金額を変える";
-    renderCook();
+  document.addEventListener("click", (e) => {
+    const el = e.target.closest("[data-do]");
+    if (!el || el.disabled) return;
+    const fn = ACT[el.dataset.do];
+    if (fn) fn(el.dataset.arg, el);
   });
-  $("tOut").addEventListener("input", renderGoSub);
-  $("tCook").addEventListener("input", renderGoSub);
-
-  $("go").addEventListener("click", () => {
-    if (state.demo) { state.entries = []; state.groceries = []; state.demo = false; }
-    const a = currentAmounts();
-    const e = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), t: stampFor({ b: 8, l: 12, d: 19 }[meal]), m: meal, o: a.o, c: a.c };
-    state.entries.push(e);
-    lastId = e.id;
+  document.addEventListener("change", (e) => {
+    const el = e.target, st = S();
+    if (el.id === "sheetDate") { if (el.value) { sheet.exact = ($("exact") || {}).value; sheet.day = el.value; renderSheet(); } return; }
+    if (el.id === "importFile") { importFile(el); return; }
+    const d = el.dataset;
+    if (d.f) {
+      const v = num(el.value, 0);
+      if (d.f === "allow.amount") { st.allowance.amount = v; syncAuto("allow", v); }
+      if (d.f === "allow.day") st.allowance.day = Math.min(31, Math.max(1, v || 1));
+      if (d.f === "job.last") st.job.last = v;
+      if (d.f === "job.day") st.job.day = Math.min(31, Math.max(1, v || 1));
+      if (d.f === "keep") st.keep = v;
+    } else if (d.fx) {
+      const [id, k] = d.fx.split(":"), f = st.fixed.find((x) => x.id === id);
+      if (!f) return;
+      if (k === "name") { f.name = el.value.trim() || "固定費"; syncAuto(id, f.amount, f.name); }
+      if (k === "amount") { f.amount = num(el.value, 0); syncAuto(id, f.amount); }
+      if (k === "day") f.day = Math.min(31, Math.max(1, num(el.value, 1) || 1));
+    } else if (d.cat != null) {
+      const v = el.value.trim(); if (v) st.cats[Number(d.cat)] = v;
+    } else if (d.meal) {
+      const [m, k] = d.meal.split(":"); st.meals[m][k] = num(el.value, st.meals[m][k]);
+    } else if (d.ac) {
+      const [id, k] = d.ac.split(":"), a = st.actions.find((x) => x.id === id);
+      if (!a) return;
+      if (k === "name") a.name = el.value.trim() || a.name;
+      if (k === "gain") a.gain = num(el.value, a.gain);
+    } else if (d.th) {
+      const [i, k] = d.th.split(":"), t = st.things[Number(i)];
+      if (!t) return;
+      if (k === "price") t.price = Math.max(1, num(el.value, t.price)); else t[k] = el.value.trim();
+    } else return;
+    autoPost();
     persist();
-    if (!$("tweak").hidden) $("tweakToggle").click();
-    renderHome(); renderLog();
-    $("monthTotal").classList.remove("bump"); void $("monthTotal").offsetWidth; $("monthTotal").classList.add("bump");
-    toast((pickedDay ? dayLabel(pickedDay) + "に " : "") + "+" + yen(saved(e)) + " 記録しました", true);
-    pickedDay = null; renderWhen();
-    say(cookLine(e), true);
+    renderAll(true);
   });
-  $("toastUndo").addEventListener("click", () => {
-    state.entries = state.entries.filter((e) => e.id !== lastId);
-    state.groceries = state.groceries.filter((g) => g.id !== lastId);
-    persist(); renderHome(); renderLog();
-    toast("取り消しました", false);
-    say(idleLine(), false);
-  });
-  document.querySelectorAll(".when button").forEach((b) => b.addEventListener("click", () => {
-    const n = Number(b.dataset.day);
-    if (n === 0) pickedDay = null;
-    else { const d = midnight(new Date()); d.setDate(d.getDate() - n); pickedDay = d; }
-    renderWhen();
-  }));
-  $("dayPick").addEventListener("change", () => {
-    const v = $("dayPick").value; if (!v) return;
-    const [y, m, d] = v.split("-").map(Number);
-    const picked = new Date(y, m - 1, d), today = midnight(new Date());
-    pickedDay = picked >= today ? null : picked;
-    renderWhen();
-  });
-  $("buddyBtn").addEventListener("click", () => {
-    cheerIdx = (cheerIdx + 1) % CHEERS.length;
-    say(CHEERS[cheerIdx], true);
-  });
-  $("swap").addEventListener("click", () => { thingIdx = (thingIdx + 1) % things().length; thingPicked = true; renderHome(); });
-  $("demoClear").addEventListener("click", () => { state.entries = []; state.groceries = []; state.demo = false; persist(); renderAll(); });
-  $("shopForm").addEventListener("submit", (ev) => {
-    ev.preventDefault();
-    const a = num($("shopAmt").value, 0);
-    if (!a) { toast("金額を入れてください", false); return; }
-    if (state.demo) { state.entries = []; state.groceries = []; state.demo = false; }
-    state.groceries.push({ id: "g" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), t: stampFor(18), a });
-    lastId = state.groceries[state.groceries.length - 1].id;
-    $("shopAmt").value = "";
-    $("shopAmt").blur();
-    persist(); renderHome(); renderLog();
-    toast((pickedDay ? dayLabel(pickedDay) + "の " : "") + "食材費 " + yen(a) + " を足しました", true);
-    pickedDay = null; renderWhen();
-    say("買い出しおつかれさま！これでいっぱい作れるね♪", true);
-  });
-  $("calibBtn").addEventListener("click", () => {
-    const last = allMonths().find((m) => m.final && m.count);
-    if (!last) return;
-    const es = state.entries.filter((e) => monthKey(e.t) === last.key);
-    const avgNow = es.reduce((a, e) => a + state.settings.meals[e.m].cook, 0) / es.length;
-    const ratio = avgNow > 0 ? last.perMeal / avgNow : 1;
-    for (const m of Object.keys(MEALS)) {
-      const cur = state.settings.meals[m];
-      cur.cook = Math.round((cur.cook * ratio) / 10) * 10;
-    }
-    persist(); renderAll(); toast("材料費を実際の単価に合わせました", false);
-  });
-
-  $("logList").addEventListener("click", (ev) => {
-    const b = ev.target.closest(".del"); if (!b) return;
-    if (armedId === b.dataset.id) {
-      state.entries = state.entries.filter((e) => e.id !== armedId);
-      state.groceries = state.groceries.filter((g) => g.id !== armedId);
-      armedId = null; persist(); renderHome();
-    } else armedId = b.dataset.id;
-    renderLog();
-  });
-
-  $("mealForm").addEventListener("submit", (ev) => {
-    ev.preventDefault();
-    for (const m of Object.keys(MEALS)) {
-      const cur = state.settings.meals[m];
-      state.settings.meals[m] = { out: num($("s-" + m + "-out").value, cur.out), cook: num($("s-" + m + "-cook").value, cur.cook) };
-    }
-    persist(); renderAll(); toast("金額を保存しました", false);
-  });
-  $("thingForm").addEventListener("submit", (ev) => {
-    ev.preventDefault();
-    const name = $("t-name").value.trim(), price = num($("t-price").value, 0), unit = $("t-unit").value.trim() || "個";
-    if (!name || !price) { toast("名前と値段を入れてね", false); return; }
-    state.settings.things = [...things(), { name, price, unit }];
-    $("t-name").value = ""; $("t-price").value = ""; $("t-unit").value = "";
-    persist(); renderAll(); toast("「" + name + "」を追加しました", false);
-  });
-  $("thingList").addEventListener("click", (ev) => {
-    const b = ev.target.closest(".del"); if (!b) return;
-    const i = Number(b.dataset.i);
-    if (armedThing === i) {
-      if (things().length <= 1) { toast("1つは残してね", false); armedThing = null; renderSettings(); return; }
-      state.settings.things = things().filter((_, j) => j !== i);
-      armedThing = null; thingPicked = false; persist(); renderAll();
-    } else { armedThing = i; renderSettings(); }
-  });
-  $("goalForm").addEventListener("submit", (ev) => {
-    ev.preventDefault();
-    const name = $("g-name").value.trim(), amount = num($("g-amount").value, 0);
-    if (!name || !amount) { toast("欲しいものと金額を入れてね", false); return; }
-    const id = "goal" + Date.now().toString(36);
-    state.settings.goals.push({ id, name, amount, start: midnight(new Date()).getTime() });
-    if (!mainGoal() || activeGoals().length === 1) state.settings.mainGoal = id;
-    $("g-name").value = ""; $("g-amount").value = "";
-    persist(); renderAll(); toast("目標「" + name + "」を追加しました", false);
-  });
-  $("goalEditList").addEventListener("click", (ev) => {
-    const b = ev.target.closest(".del"); if (!b) return;
-    const id = b.dataset.goal;
-    if (armedGoal === id) {
-      state.settings.goals = state.settings.goals.filter((g) => g.id !== id);
-      armedGoal = null; persist(); renderAll();
-    } else { armedGoal = id; renderSettings(); }
-  });
-  $("goalList").addEventListener("click", (ev) => {
-    const b = ev.target.closest(".goal-row"); if (!b) return;
-    state.settings.mainGoal = b.dataset.goal; persist(); renderHome();
-  });
-  $("boughtBtn").addEventListener("click", () => {
-    const g = mainGoal(); if (!g) return;
-    g.done = Date.now();
-    const next = activeGoals()[0];
-    state.settings.mainGoal = next ? next.id : null;
-    persist(); renderAll();
-    say("「" + g.name + "」ゲットおめでとう〜！！がんばったね！", true);
-  });
-  let resetArmed = false;
-  $("resetBtn").addEventListener("click", () => {
-    if (!resetArmed) { resetArmed = true; $("resetBtn").classList.add("armed"); $("resetBtn").textContent = "もう一度押すと消えます"; return; }
-    state.entries = []; state.groceries = []; state.demo = false; persist(); renderAll();
-    resetArmed = false; $("resetBtn").classList.remove("armed"); $("resetBtn").textContent = "すべての記録を消す";
-    toast("記録を消しました", false);
-  });
-
-  // ---- タブ ----
-  const views = { home: "view-home", log: "view-log", settings: "view-settings" };
-  function show(v) {
-    for (const [k, id] of Object.entries(views)) $(id).hidden = k !== v;
-    document.querySelectorAll("nav button").forEach((b) => {
-      if (b.dataset.view === v) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
-    });
-    window.scrollTo(0, 0);
+  function importFile(el) {
+    const f = el.files && el.files[0];
+    if (!f) return;
+    f.text().then((txt) => {
+      const s = JSON.parse(txt);
+      if (isV2(s)) state = repair(s);
+      else if (s && Array.isArray(s.entries)) state = repair(fromV1(s));
+      else throw new Error();
+      persist(); bubbleMsg = "読み込んだよ！"; ACT.tab("home");
+    }).catch(() => alert("このファイルは読み込めなかったよ")).finally(() => { el.value = ""; });
   }
-  document.querySelectorAll("nav button").forEach((b) => b.addEventListener("click", () => show(b.dataset.view)));
 
+  // keepSub: 設定の入力中は、入力欄を作り直さない
+  function renderAll(keepSub) {
+    renderHome();
+    if (view === "hist") renderHist();
+    if (view === "save") renderSave();
+    if (view === "set") {
+      if (keepSub && setPage) { const c = nowCalc(); $("canUse").textContent = yen(c.canUse); }
+      else renderSet();
+    }
+  }
+
+  autoPost();
+  persist();
   renderAll();
   connectCloud();
+  // 日付が変わったときのために、戻ってきたら計算し直す
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) { autoPost(); renderAll(); } });
 })();
 </script>
